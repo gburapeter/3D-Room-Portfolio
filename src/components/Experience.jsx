@@ -1,47 +1,57 @@
-import { useScroll } from "@react-three/drei";
+import { Html, useScroll } from "@react-three/drei";
 import { Suspense, useState } from "react";
-import { Html } from "@react-three/drei";
 import { useCurrentSheet } from "@theatre/r3f";
 import { useFrame } from "@react-three/fiber";
 import { val } from "@theatre/core";
 import { Overlay } from "./TextContent/Overlay";
-import Content from "./TextContent/Content";
+import JourneyIntro from "./TextContent/JourneyIntro";
 
 import { RoomVersion1 } from "./Models/Roomversion1";
 
-export default function Experience({ stopFunction, setPages, setEnabled }) {
+const getViewportCenter = (_object, _camera, size) => [size.width / 2, size.height / 2];
+
+export default function Experience({ setPages, setEnabled }) {
 	const sheet = useCurrentSheet();
 	const scroll = useScroll();
-	const [show, setShow] = useState(false);
+	const [introState, setIntroState] = useState("ready");
+	const hasStarted = introState !== "ready";
 
-	// our callback will run on every animation frame
 	useFrame(() => {
-		// the length of our sequence
 		const sequenceLength = val(sheet.sequence.pointer.length);
-		// update the "position" of the playhead in the sequence, as a fraction of its whole length
 		sheet.sequence.position = scroll.offset * sequenceLength;
 	});
 
-	const setStart = () => {
+	const startJourney = () => {
 		setEnabled(true);
-		// 21
 		setPages(22);
-		setShow(true);
+		setIntroState("leaving");
+		scroll.el.tabIndex = 0;
+		scroll.el.setAttribute("role", "region");
+		scroll.el.setAttribute("aria-label", "Portfolio journey");
+	};
 
-		// sheet.sequence.play({ rate: 1.5 });
+	const finishIntro = (event) => {
+		if (hasStarted && event.target === event.currentTarget && event.animationName === "release-intro-blur") {
+			setIntroState("complete");
+			if (document.activeElement === document.body) {
+				scroll.el.focus({ preventScroll: true });
+			}
+		}
 	};
 	return (
 		<>
-			<Html fullscreen>
-				<Content setStart={setStart} show={show} />
-			</Html>
+			{introState !== "complete" && (
+				<Html fullscreen calculatePosition={getViewportCenter} style={{ pointerEvents: hasStarted ? "none" : "auto" }}>
+					<JourneyIntro isLeaving={hasStarted} onStart={startJourney} onReleased={finishIntro} />
+				</Html>
+			)}
 
 			<ambientLight intensity={0.9} />
 			<directionalLight />
 			<Suspense fallback={null}>
 				<RoomVersion1 />
 			</Suspense>
-			<Overlay />
+			<Overlay hasStarted={hasStarted} />
 		</>
 	);
 }

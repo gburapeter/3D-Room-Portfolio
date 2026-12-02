@@ -1,44 +1,40 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-// import studio from "@theatre/studio";
-// import extension from "@theatre/r3f/dist/extension";
 import { SheetProvider, PerspectiveCamera } from "@theatre/r3f";
 import { getProject, onChange } from "@theatre/core";
 import Experience from "./components/Experience";
-import { Loader, ScrollControls, Html } from "@react-three/drei";
+import { Loader, ScrollControls } from "@react-three/drei";
 import demoProjectState from "./finalstate.json";
-import { useEffect } from "react";
 import useSound from "use-sound";
 import NuTone from "../src/assets/nu-logic.mp3";
-
-// if (import.meta.env.DEV) {
-// 	studio.initialize();
-// 	studio.extend(extension);
-// }
 
 const demoSheet = getProject("Demo Project", { state: demoProjectState }).sheet(
 	"Demo Sheet"
 );
 
-export default function App(props) {
-	const [play, { stop }] = useSound(NuTone, {
+export default function App() {
+	const [play, { stop, sound }] = useSound(NuTone, {
 		interrupt: true,
 		volume: 0.3,
 	});
 
-	const playAudio = onChange(
-		demoSheet.sequence.pointer.position,
-		(position) => {
-			if (position > 8.09) {
-				playAudio();
-				play();
-			}
-		}
-	);
+	const hasPlayed = useRef(false);
 
 	useEffect(() => {
-		stop();
-	}, []);
+		if (!sound) return;
+
+		const unsubscribe = onChange(demoSheet.sequence.pointer.position, (position) => {
+			if (position > 8.09 && !hasPlayed.current) {
+				hasPlayed.current = true;
+				play();
+			}
+		});
+
+		return () => {
+			unsubscribe();
+			stop();
+		};
+	}, [play, stop, sound]);
 
 	const [pages, setPages] = useState(0);
 	const [enabled, setEnabled] = useState(false);
@@ -65,7 +61,6 @@ export default function App(props) {
 						<Experience
 							setPages={setPages}
 							setEnabled={setEnabled}
-							stopFunction={stop}
 						/>
 					</SheetProvider>
 				</ScrollControls>

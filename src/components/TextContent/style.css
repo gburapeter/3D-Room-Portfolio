@@ -28,8 +28,24 @@
 }
 
 .blurableScreen {
-	height: calc(100svh) !important;
-	width: calc(100svw) !important;
+	height: 100%;
+	width: 100%;
+}
+
+.blurableScreen--leaving {
+	pointer-events: none;
+	animation: release-intro-blur 1s ease-in-out forwards;
+}
+
+@keyframes release-intro-blur {
+	from { backdrop-filter: blur(12px); }
+	to { backdrop-filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.blurableScreen--leaving {
+		animation-duration: 1ms;
+	}
 }
 
 @media only screen and (max-width: 450px) {
@@ -37,9 +53,6 @@
 		flex-direction: column !important;
 		bottom: clamp(3rem, 4vw, 7rem);
 		padding-right: 6.5vw !important;
-	}
-	.blurableScreen {
-		width: calc(120vw) !important;
 	}
 	.tutorial {
 		display: none !important;

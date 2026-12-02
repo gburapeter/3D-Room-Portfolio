@@ -1,8 +1,8 @@
 import { Scroll } from "@react-three/drei";
 
-export const Overlay = () => {
+export const Overlay = ({ hasStarted }) => {
 	return (
-		<Scroll html>
+		<Scroll html inert={hasStarted ? undefined : ""}>
 			<div className="">
 				<section className=" ">
 					<div className="bg-gradient-to-b from-[#00547C] to-gray-800 left z-10 ">

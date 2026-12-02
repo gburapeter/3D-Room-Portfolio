@@ -1,19 +1,13 @@
-import { useEffect, useState } from "react";
 import "./content.css";
 import "./style.css";
-export default function Content({ show, setStart }) {
+export default function JourneyIntro({ isLeaving, onStart, onReleased }) {
 	return (
 		<div
-			className={` transition duration-1000 ease-in-out
-					
-					blurableScreen  ${!show ? "backdrop-blur-md" : "backdrop-blur-none"}`}
+			className={`blurableScreen ${isLeaving ? "blurableScreen--leaving" : "backdrop-blur-md"}`}
+			onAnimationEnd={onReleased}
 		>
-			{!show && (
-				<div
-					className={`transition duration-1000 ease-in-out
-					
-					 ${!show ? "opacity-100" : "opacity-0"}`}
-				>
+			{!isLeaving && (
+				<div>
 					<div className="personalName text-[#00547C]">
 						<h2>
 							Ghiurutan-Bura
@@ -42,7 +36,7 @@ export default function Content({ show, setStart }) {
 					<div className="grid place-items-center credits">
 						<button
 							className="border border-[hsla(203, 69%, 84%, 1)]  font-bold text-[#F3EADA] bg-[#00547C] hover:bg-blue-600 transition-colors duration-200 hover:text-black rounded-full px-8 py-6 shadow-lg text-xl"
-							onClick={() => setStart()}
+							onClick={onStart}
 						>
 							Start journey
 						</button>
