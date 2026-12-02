@@ -1,7 +1,7 @@
 import { Html, useScroll } from "@react-three/drei";
 import { Suspense, useState } from "react";
 import { useCurrentSheet } from "@theatre/r3f";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { val } from "@theatre/core";
 import { Overlay } from "./TextContent/Overlay";
 import JourneyIntro from "./TextContent/JourneyIntro";
@@ -13,6 +13,7 @@ const getViewportCenter = (_object, _camera, size) => [size.width / 2, size.heig
 export default function Experience({ setPages, setEnabled }) {
 	const sheet = useCurrentSheet();
 	const scroll = useScroll();
+	const canvasContainer = useThree((state) => state.gl.domElement.parentElement);
 	const [introState, setIntroState] = useState("ready");
 	const hasStarted = introState !== "ready";
 
@@ -31,7 +32,7 @@ export default function Experience({ setPages, setEnabled }) {
 	};
 
 	const finishIntro = (event) => {
-		if (hasStarted && event.target === event.currentTarget && event.animationName === "release-intro-blur") {
+		if (hasStarted && event.target === event.currentTarget && event.propertyName.endsWith("backdrop-filter")) {
 			setIntroState("complete");
 			if (document.activeElement === document.body) {
 				scroll.el.focus({ preventScroll: true });
@@ -41,8 +42,16 @@ export default function Experience({ setPages, setEnabled }) {
 	return (
 		<>
 			{introState !== "complete" && (
-				<Html fullscreen calculatePosition={getViewportCenter} style={{ pointerEvents: hasStarted ? "none" : "auto" }}>
-					<JourneyIntro isLeaving={hasStarted} onStart={startJourney} onReleased={finishIntro} />
+				<Html fullscreen portal={{ current: canvasContainer }} calculatePosition={getViewportCenter} zIndexRange={[1, 1]} style={{ pointerEvents: "none" }}>
+					<div
+						className={`blurableScreen transition duration-1000 ease-in-out motion-reduce:duration-[1ms] ${hasStarted ? "backdrop-blur-none" : "backdrop-blur-md"}`}
+						onTransitionEnd={finishIntro}
+					/>
+				</Html>
+			)}
+			{!hasStarted && (
+				<Html fullscreen wrapperClass="journeyIntroLayer" zIndexRange={[2, 2]}>
+					<JourneyIntro onStart={startJourney} />
 				</Html>
 			)}
 
