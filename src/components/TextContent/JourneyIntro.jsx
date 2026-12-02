@@ -30,7 +30,7 @@ export default function JourneyIntro({ onStart }) {
 
 			<div className="grid place-items-center credits">
 				<button
-					className="border border-[hsla(203, 69%, 84%, 1)]  font-bold text-[#F3EADA] bg-[#00547C] hover:bg-blue-600 transition-colors duration-200 hover:text-black rounded-full px-8 py-6 shadow-lg text-xl"
+					className="journeyStartButton border font-bold rounded-full px-8 py-6 shadow-lg text-xl"
 					onClick={onStart}
 				>
 					Start journey
