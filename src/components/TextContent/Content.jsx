@@ -49,19 +49,26 @@ export default function Content({ show, setStart }) {
 					</div>
 
 					<div className="socials flex flex-row gap-3 ">
-						<a target="_blank" href="https://github.com/gburapeter">
+						<a
+							target="_blank"
+							href="https://github.com/gburapeter"
+							aria-label="GitHub profile (opens in a new tab)"
+						>
 							<img
 								className="w-12 h-12 transition duration-200 ease-in-out hover:scale-110"
 								src="/static/github-mark.png"
+								alt=""
 							/>
 						</a>
 						<a
 							target="_blank"
 							href="https://www.linkedin.com/in/p%C3%A9ter-ghiurutan-bura-2765a41a2/"
+							aria-label="LinkedIn profile (opens in a new tab)"
 						>
 							<img
 								className="w-12 h-12 transition duration-200 ease-in-out hover:scale-110"
 								src="/static/linkedin.png"
+								alt=""
 							/>
 						</a>
 					</div>

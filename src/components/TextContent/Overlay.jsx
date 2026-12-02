@@ -172,7 +172,7 @@ export const Overlay = () => {
 														<a
 															target="_blank"
 															className="text-[#00BAFF] hover:text-slate-200 font-bold"
-															aria-label='Read "Deriving the OLS Estimator"'
+															aria-label="Read more about Monero: privacy cryptography (PDF, opens in a new tab)"
 															href="./tutored_research.pdf"
 														>
 															Read more →
@@ -182,7 +182,7 @@ export const Overlay = () => {
 														<a
 															target="_blank"
 															className="text-[#00BAFF] hover:text-slate-200 font-bold"
-															aria-label='Read "Deriving the OLS Estimator"'
+															aria-label="GitHub for Monero: privacy cryptography (opens in a new tab)"
 															href="https://github.com/gburapeter/LinkableRingSignatures/blob/master/PythonApplication2/LinkableRingSignature.py"
 														>
 															Github →
@@ -221,7 +221,7 @@ export const Overlay = () => {
 														<a
 															target="_blank"
 															className="text-[#00BAFF] hover:text-slate-200 font-bold"
-															aria-label='Read "Deriving the OLS Estimator"'
+															aria-label="Read more about Server-driven webshop (PDF, opens in a new tab)"
 															href="./thesisgbp.pdf"
 														>
 															Read more →
@@ -231,7 +231,7 @@ export const Overlay = () => {
 														<a
 															target="_blank"
 															className="text-[#00BAFF] hover:text-slate-200 font-bold"
-															aria-label='Read "Deriving the OLS Estimator"'
+															aria-label="GitHub for Server-driven webshop (opens in a new tab)"
 															href="https://github.com/gburapeter/WebshopThesisGBP"
 														>
 															Github →
@@ -270,7 +270,7 @@ export const Overlay = () => {
 														<a
 															target="_blank"
 															className="text-[#00BAFF] hover:text-slate-200 font-bold"
-															aria-label='Read "Deriving the OLS Estimator"'
+															aria-label="Read more about Progressive Web Applications (PDF, opens in a new tab)"
 															href="./pwa.pdf"
 														>
 															Read more →
@@ -280,7 +280,7 @@ export const Overlay = () => {
 														<a
 															target="_blank"
 															className="text-[#00BAFF] hover:text-slate-200 font-bold"
-															aria-label='Read "Deriving the OLS Estimator"'
+															aria-label="GitHub for Progressive Web Applications (opens in a new tab)"
 															href="https://github.com/gburapeter/react-pwa"
 														>
 															Github →
@@ -319,7 +319,7 @@ export const Overlay = () => {
 														<a
 															target="_blank"
 															className="text-[#00BAFF] hover:text-slate-200 font-bold"
-															aria-label='Read "Deriving the OLS Estimator"'
+															aria-label="Demo of Apple Rework (opens in a new tab)"
 															href="https://apple-rework.vercel.app/"
 														>
 															Demo →
@@ -358,7 +358,7 @@ export const Overlay = () => {
 														<a
 															target="_blank"
 															className="text-[#00BAFF] hover:text-slate-200 font-bold"
-															aria-label='Read "Deriving the OLS Estimator"'
+															aria-label="GitHub for Three.js - React Three Fiber (opens in a new tab)"
 															href="https://github.com/gburapeter/room-portfolio-gbp-v2"
 														>
 															Github →
