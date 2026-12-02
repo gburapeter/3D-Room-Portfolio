@@ -12,269 +12,135 @@ export const Overlay = () => {
 									<h1 className="text-3xl font-extrabold leading-9 tracking-tight text-[#FFF7D6] sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
 										Education & Work
 									</h1>
+									<p className="prose max-w-none text-[#FFF7D6]">A multifaceted full-stack developer with 6 years of experience building web applications, APIs and interactive 3D configurators. I thrive in creative environments and take particular care with interface design and motion.</p>
+<p><a className="text-[#00BAFF] hover:text-slate-200 font-bold" href="/Peter-Ghiurutan-Bura-CV.pdf" target="_blank" rel="noreferrer">Read my CV (PDF) →</a></p>
 								</div>
 								<ul className="divide-y divide-slate-200/60">
 									<li className="py-12">
-										<article>
-											<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-												<dl>
-													<dt className="sr-only">Published on</dt>
-													<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">
-														<time dateTime="2023-08-05T00:00:00.000Z">
-															2018-2022
-														</time>
-													</dd>
-												</dl>
-												<div className="space-y-5 xl:col-span-3">
-													<div className="space-y-6">
-														<div>
-															<h2 className="text-2xl font-bold leading-8 tracking-tight">
-																<a
-																	className="text-[#FFF7D6]"
-																	href="/blog/release-of-tailwind-nextjs-starter-blog-v2.0"
-																>
-																	Pazmany Peter Catholic
-																	University
-																</a>
-															</h2>
-															<div className="flex flex-wrap">
-																<a
-																	className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold"
-																	href="/tags/next-js"
-																>
-																	BSc in Computer Science
-																	Engineering
-																</a>
-															</div>
-														</div>
-														<div className="prose max-w-none text-[#FFF7D6]">
-															Main modules: Mathematical
-															analysis, Discrete mathematics,
-															Linear Algebra, Stochastic
-															processes, Statistics, Number
-															theory, Data structures and
-															algorithms, AI, Cryptography
-														</div>
-													</div>
-												</div>
-											</div>
-										</article>
+									<article>
+									<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+									<dl>
+									<dt className="sr-only">Dates</dt>
+									<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">2023 - Present</dd>
+									</dl>
+									<div className="space-y-5 xl:col-span-3">
+									<div className="space-y-6">
+									<div>
+									<h2 className="text-2xl font-bold leading-8 tracking-tight"><span className="text-[#FFF7D6]">GewoonGers, The Netherlands</span></h2>
+									<div className="flex flex-wrap"><span className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold">Full-stack Developer</span></div>
+									</div>
+									<div className="prose max-w-none text-[#FFF7D6]">Lead frontend development for the 3D door configurator and webshop, including accessible product pages, checkout and payment flows from Figma designs. Extend APIs in Go middleware. Reduced average file size and memory usage by over 80%; build new layouts and 40+ reusable door models. Piloted multi-agent workflows with reusable skills, automated checks and separate planning, implementation and code-review roles.</div>
+									</div>
+									</div>
+									</div>
+									</article>
 									</li>
 									<li className="py-12">
-										<article>
-											<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-												<dl>
-													<dt className="sr-only">Published on</dt>
-													<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">
-														<div className="w-min flex-col flex ">
-															10/2021 <br />
-															<span className="self-center">
-																-
-															</span>
-															12/2021
-														</div>
-													</dd>
-												</dl>
-												<div className="space-y-5 xl:col-span-3">
-													<div className="space-y-6">
-														<div>
-															<h2 className="text-2xl font-bold leading-8 tracking-tight">
-																<a
-																	className="text-[#FFF7D6]"
-																	href="/blog/new-features-in-v1"
-																>
-																	Deloitte
-																</a>
-															</h2>
-															<div className="flex flex-wrap">
-																<a
-																	className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold"
-																	href="/tags/next-js"
-																>
-																	Salesforce Developer Intern
-																</a>
-															</div>
-														</div>
-														<div className="prose max-w-none text-[#FFF7D6]">
-															Developing flow and transaction
-															statements in{" "}
-															<span className="text-[#00BAFF] font-bold">
-																Apex
-															</span>{" "}
-															, Lightning and Aura Web components
-															made in{" "}
-															<span className="text-[#00BAFF] font-bold">
-																Javascript
-															</span>
-															, SOQL DB queries
-														</div>
-													</div>
-												</div>
-											</div>
-										</article>
+									<article>
+									<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+									<dl>
+									<dt className="sr-only">Dates</dt>
+									<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">2022 - 2023</dd>
+									</dl>
+									<div className="space-y-5 xl:col-span-3">
+									<div className="space-y-6">
+									<div>
+									<h2 className="text-2xl font-bold leading-8 tracking-tight"><span className="text-[#FFF7D6]">Meras ApS, Denmark</span></h2>
+									<div className="flex flex-wrap"><span className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold">Full-stack Developer - Freelance</span></div>
+									</div>
+									<div className="prose max-w-none text-[#FFF7D6]">Built database models, role-based access control, dashboards and interactive charts for a Danish media group. Implemented responsive interfaces from UI/UX designs and wrote Pest tests for Livewire components and the PHP backend.</div>
+									</div>
+									</div>
+									</div>
+									</article>
 									</li>
 									<li className="py-12">
-										<article>
-											<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-												<dl>
-													<dt className="sr-only">Published on</dt>
-													<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">
-														<div className="w-min flex-col flex ">
-															02/2022 <br />
-															<span className="self-center">
-																-
-															</span>
-															09/2022
-														</div>
-													</dd>
-												</dl>
-												<div className="space-y-5 xl:col-span-3">
-													<div className="space-y-6">
-														<div>
-															<h2 className="text-2xl font-bold leading-8 tracking-tight">
-																<a
-																	className="text-[#FFF7D6]"
-																	href="/blog/nested-route/introducing-multi-part-posts-with-nested-routing"
-																>
-																	Riptos ApS (Odense, Denmark)
-																</a>
-															</h2>
-															<div className="flex flex-wrap">
-																<a
-																	className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold"
-																	href="/tags/multi-author"
-																>
-																	Full-stack developer (PHP,
-																	JS)
-																</a>
-															</div>
-														</div>
-														<div className="prose max-w-none break-words text-[#FFF7D6]">
-															Project: admin panel, API for a
-															mobile app <br />
-															<span className="text-[#00BAFF] font-bold">
-																Back-end
-															</span>
-															<br />
-															<span className=" font-bold text-[#F1F1E6] underline ">
-																Stacks:
-															</span>{" "}
-															Laravel, MariaDB <br />
-															<span className="font-bold text-[#F1F1E6] underline ">
-																Responsibilities:
-															</span>{" "}
-															REST API, database modelling(ORM
-															relationships), performance
-															optimized queries,
-															authorizations(roles), unit/feature
-															+ PHP Pest testing <br />
-															<span className="text-[#00BAFF] font-bold">
-																Front-end
-															</span>
-															<br />
-															<span className="font-bold text-[#F1F1E6] underline ">
-																Stacks:
-															</span>{" "}
-															Laravel Livewire, Alpine.js,
-															Tailwind CSS
-															<br />
-															<span className="font-bold text-[#F1F1E6] underline ">
-																Responsibilities:
-															</span>{" "}
-															Figma to code implementation,
-															general UI optimizations, Livewire
-															test coverage
-														</div>
-													</div>
-												</div>
-											</div>
-										</article>
+									<article>
+									<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+									<dl>
+									<dt className="sr-only">Dates</dt>
+									<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">2021 - 2022</dd>
+									</dl>
+									<div className="space-y-5 xl:col-span-3">
+									<div className="space-y-6">
+									<div>
+									<h2 className="text-2xl font-bold leading-8 tracking-tight"><span className="text-[#FFF7D6]">Riptos ApS, Denmark</span></h2>
+									<div className="flex flex-wrap"><span className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold">Full-stack Developer</span></div>
+									</div>
+									<div className="prose max-w-none text-[#FFF7D6]">Developed a REST API, role-based authorization and queues for a mobile ticketing app. Built interfaces from Figma with Laravel, Livewire, Alpine.js, Tailwind CSS and MariaDB.</div>
+									</div>
+									</div>
+									</div>
+									</article>
 									</li>
 									<li className="py-12">
-										<article>
-											<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-												<dl>
-													<dt className="sr-only">Published on</dt>
-													<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">
-														<div className="w-min flex-col flex ">
-															09/2022 <br />
-															<span className="self-center">
-																-
-															</span>
-															07/2023
-														</div>
-													</dd>
-												</dl>
-												<div className="space-y-5 xl:col-span-3">
-													<div className="space-y-6">
-														<div>
-															<h2 className="text-2xl font-bold leading-8 tracking-tight">
-																<a
-																	className="text-[#FFF7D6]"
-																	href="/blog/introducing-tailwind-nextjs-starter-blog"
-																>
-																	Meras ApS
-																</a>
-															</h2>
-															<div className="flex flex-wrap">
-																<a
-																	className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold"
-																	href="/tags/next-js"
-																>
-																	Full-stack developer
-																</a>
-															</div>
-														</div>
-														<div className="prose max-w-none break-words text-[#FFF7D6]">
-															Project: sales platform for a
-															danish media group <br />
-															<span className="text-[#00BAFF] font-bold">
-																Back-end
-															</span>
-															<br />
-															<span className="font-bold text-[#F1F1E6] underline ">
-																Stacks:
-															</span>{" "}
-															Laravel, MariaDB <br />
-															<span className="font-bold text-[#F1F1E6] underline ">
-																Responsibilities:
-															</span>{" "}
-															Statistics implementation featuring
-															sales/number of clients/best
-															selling products, Database ORM
-															setupmodels,migration,seeder,
-															relationships , sign
-															up/authorization flow, unit/feature
-															+ PHP Pest testing <br />
-															<span className="text-[#00BAFF] font-bold">
-																Front-end
-															</span>
-															<br />
-															<span className="font-bold text-[#F1F1E6] underline ">
-																Stacks:
-															</span>{" "}
-															Laravel Livewire, Alpine.js,
-															Tailwind CSS
-															<br />
-															<span className="font-bold text-[#F1F1E6] underline ">
-																Responsibilities:
-															</span>{" "}
-															Design to code implementation,
-															general UI optimizations, Livewire
-															test coverage
-														</div>
-													</div>
-												</div>
-											</div>
-										</article>
+									<article>
+									<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+									<dl>
+									<dt className="sr-only">Dates</dt>
+									<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">09/2020 - 11/2020</dd>
+									</dl>
+									<div className="space-y-5 xl:col-span-3">
+									<div className="space-y-6">
+									<div>
+									<h2 className="text-2xl font-bold leading-8 tracking-tight"><span className="text-[#FFF7D6]">Deloitte, Hungary</span></h2>
+									<div className="flex flex-wrap"><span className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold">Salesforce Developer Intern</span></div>
+									</div>
+									<div className="prose max-w-none text-[#FFF7D6]">
+									Salesforce development training in Apex, JavaScript, Lightning and Aura components.
+									<br />
+									</div>
+									</div>
+									</div>
+									</div>
+									</article>
+									</li>
+									<li className="py-12">
+									<article>
+									<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+									<dl>
+									<dt className="sr-only">Dates</dt>
+									<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">2025</dd>
+									</dl>
+									<div className="space-y-5 xl:col-span-3">
+									<div className="space-y-6">
+									<div>
+									<h2 className="text-2xl font-bold leading-8 tracking-tight"><span className="text-[#FFF7D6]">University of Gothenburg, Sweden</span></h2>
+									<div className="flex flex-wrap"><span className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold">MSc in Game Development</span></div>
+									</div>
+									</div>
+									</div>
+									</div>
+									</article>
+									</li>
+									<li className="py-12">
+									<article>
+									<div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+									<dl>
+									<dt className="sr-only">Dates</dt>
+									<dd className="text-base font-medium italic leading-6 text-[#FFF7D6]">2018 - 2022</dd>
+									</dl>
+									<div className="space-y-5 xl:col-span-3">
+									<div className="space-y-6">
+									<div>
+									<h2 className="text-2xl font-bold leading-8 tracking-tight"><span className="text-[#FFF7D6]">Pázmány Péter Catholic University, Hungary</span></h2>
+									<div className="flex flex-wrap"><span className="mr-3 text-sm italic uppercase text-[#00BAFF] font-bold">BSc in Computer Science</span></div>
+									</div>
+									</div>
+									</div>
+									</div>
+									</article>
 									</li>
 								</ul>
 							</div>
 							<div className="pt-28 pl-5 pr-5 divide-y divide-slate-200/60">
 								<div className="space-y-2 pb-8 pt-6 md:space-y-5">
 									<h1 className="text-3xl font-extrabold leading-9 tracking-tight text-[#FFF7D6] sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-										Hobby & Projects
+										Interests & Projects
 									</h1>
+<p className="prose max-w-none text-[#FFF7D6]">Tennis, gaming and hiking.</p>
+<p className="prose max-w-none text-[#FFF7D6]"><span className="text-[#00BAFF] font-bold">Frontend: </span>React, React Query, Remix, Next.js, Three.js, React Three Fiber, Blender, Tailwind CSS, Framer Motion, TanStack, Vue.js.</p>
+<p className="prose max-w-none text-[#FFF7D6]"><span className="text-[#00BAFF] font-bold">Backend: </span>PHP 8, Laravel, Symfony, Python, Django, Go, Java.</p>
 								</div>
 								<ul className="divide-y divide-slate-200/60">
 									<li className="py-12">
@@ -288,8 +154,7 @@ export const Overlay = () => {
 																	className="text-[#FFF7D6]"
 																	href="/blog/release-of-tailwind-nextjs-starter-blog-v2.0"
 																>
-																	Monero: Cryptography for
-																	privacy purposes
+																	Monero: privacy cryptography
 																</a>
 															</h2>
 															<div className="flex flex-wrap">
@@ -301,12 +166,7 @@ export const Overlay = () => {
 																</a>
 															</div>
 														</div>
-														<div className="prose max-w-none text-[#FFF7D6]">
-															Included study of modular
-															arithmetics, RSA, elliptic curve
-															cryptography. Implementation of
-															different signatures in Python.
-														</div>
+														<div className="prose max-w-none text-[#FFF7D6]">Research into modular arithmetic, RSA and elliptic curve cryptography, with signature implementations in Python.</div>
 													</div>
 													<div className="text-base font-medium italic leading-6">
 														<a
@@ -343,9 +203,7 @@ export const Overlay = () => {
 																	className="text-[#FFF7D6]"
 																	href="/blog/new-features-in-v1"
 																>
-																	Development of a
-																	server-driven single-page
-																	webshop application
+																	Server-driven webshop
 																</a>
 															</h2>
 															<div className="flex flex-wrap">
@@ -357,26 +215,7 @@ export const Overlay = () => {
 																</a>
 															</div>
 														</div>
-														<div className="prose max-w-none text-[#FFF7D6]">
-															<span className="text-[#00BAFF] font-bold">
-																React and Laravel
-															</span>{" "}
-															in a monolith application.{" "}
-															<span className="text-[#00BAFF] font-bold">
-																Inertia.js
-															</span>{" "}
-															proved to be the perfect bridge for
-															this. Throughout 5 months period of
-															time - I've single handedly
-															developed a fully functional
-															webshop application{" "}
-															<span className="text-[#00BAFF] font-bold">
-																(React+Laravel+Inertia+MariaDB)
-															</span>{" "}
-															where users could browse, select
-															and finalize a payment (Paypal) for
-															various products.
-														</div>
+														<div className="prose max-w-none text-[#FFF7D6]">Built a webshop with React, Laravel, Inertia.js and MariaDB, including product browsing and PayPal checkout.</div>
 													</div>
 													<div className="text-base font-medium italic leading-6">
 														<a
@@ -425,17 +264,7 @@ export const Overlay = () => {
 																</a>
 															</div>
 														</div>
-														<div className="prose max-w-none text-[#FFF7D6]">
-															Converting parts of the
-															university's website to a{" "}
-															<span className="text-[#00BAFF] font-bold">
-																PWA
-															</span>{" "}
-															in React. Usage of caching
-															strategies, push notis, eventually
-															leading to a installable desktop
-															app (Workbox)
-														</div>
+														<div className="prose max-w-none text-[#FFF7D6]">Converted parts of a university website into an installable React PWA with Workbox caching and push notifications.</div>
 													</div>
 													<div className="text-base font-medium italic leading-6">
 														<a
@@ -484,34 +313,7 @@ export const Overlay = () => {
 																</a>
 															</div>
 														</div>
-														<div className="prose max-w-none text-[#FFF7D6]">
-															Rethinking{" "}
-															<span className="text-[#00BAFF] font-bold">
-																www.apple.com's
-															</span>{" "}
-															landing page. Usage of{" "}
-															<span className="text-[#00BAFF] font-bold">
-																React-Remix
-															</span>
-															, enhancing the page with 3D models
-															from{" "}
-															<span className="text-[#00BAFF] font-bold">
-																Blender
-															</span>{" "}
-															through{" "}
-															<span className="text-[#00BAFF] font-bold">
-																React Three Fiber
-															</span>
-															. Animations done with{" "}
-															<span className="text-[#00BAFF] font-bold">
-																Framer Motion
-															</span>
-															. Scrollable model approach with{" "}
-															<span className="text-[#00BAFF] font-bold">
-																R3F Drei
-															</span>{" "}
-															library.
-														</div>
+														<div className="prose max-w-none text-[#FFF7D6]">Reworked Apple’s landing page with Remix, Blender models, React Three Fiber and Framer Motion.</div>
 													</div>
 													<div className="text-base font-medium italic leading-6">
 														<a
@@ -550,30 +352,7 @@ export const Overlay = () => {
 																</a>
 															</div>
 														</div>
-														<div className="prose max-w-none text-[#FFF7D6]">
-															Hobbywise I've spent time on
-															developing websites containing 3D
-															models. Started with native{" "}
-															<span className="text-[#00BAFF] font-bold">
-																Three.js
-															</span>{" "}
-															- slowly shifting towards{" "}
-															<span className="text-[#00BAFF] font-bold">
-																R3F
-															</span>
-															. Used libraries as:{" "}
-															<span className="text-[#00BAFF] font-bold">
-																GSAP, Theatre.js
-															</span>{" "}
-															for animations/camera work and{" "}
-															<span className="text-[#00BAFF] font-bold">
-																Blender
-															</span>{" "}
-															for modelling.{" "}
-															<span className="text-[#00BAFF] font-bold">
-																UV Unwrap + Baking
-															</span>
-														</div>
+														<div className="prose max-w-none text-[#FFF7D6]">3D web experiments with Three.js, React Three Fiber, GSAP and Theatre.js. Blender modelling, UV unwrapping and texture baking.</div>
 													</div>
 													<div className="text-base font-medium italic leading-6">
 														<a

@@ -45,3 +45,9 @@
 		display: none !important;
 	}
 }
+
+@media only screen and (max-width: 768px) {
+	.first-section {
+		width: 100vw;
+	}
+}
