@@ -1,0 +1,140 @@
+.journeyBlur,
+.journeyIntro {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	width: 100%;
+}
+
+.journeyBlur {
+	z-index: 1;
+	pointer-events: none;
+}
+
+.journeyIntro {
+	z-index: 2;
+	--intro-gutter: clamp(1.25rem, 6.5vw, 6rem);
+	container: journey-entry / inline-size;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 1.5rem;
+	box-sizing: border-box;
+	padding: clamp(1.25rem, 8vh, 5.5rem) var(--intro-gutter) clamp(1.5rem, 6.5vh, 5rem);
+	overflow: auto;
+}
+
+.journeyIntroHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 2rem;
+	flex-shrink: 0;
+}
+
+.journeyIntro .personalName {
+	min-width: 0;
+	max-width: 32rem;
+	font-size: clamp(1.6rem, 3.2vw, 4rem);
+	overflow-wrap: anywhere;
+}
+
+.journeyIntro .personalName,
+.journeyIntro .tutorial {
+	background-color: var(--portfolio-surface);
+}
+
+.journeyIntro h2 {
+	line-height: 1;
+}
+
+.journeyIntro .role {
+	font-size: clamp(1rem, 1.8vw, 2.5rem);
+}
+
+.journeyIntro .tutorial {
+	display: none;
+	flex: 0 1 auto;
+	font-size: clamp(1rem, 1.5vw, 2rem);
+}
+
+.journeyIntro .hint {
+	font-size: clamp(1rem, 2.5vw, 2rem);
+}
+
+.journeyIntro .credits {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	flex-shrink: 0;
+}
+
+.journeyIntro .socials {
+	min-width: max-content;
+}
+
+.journeyIntro .socials > a {
+	flex-shrink: 0;
+}
+
+.journeyStartButton {
+	--journey-button-background: #00547c;
+	--journey-button-hover: #00466a;
+	--journey-button-pressed: #003958;
+	--journey-button-label: #f3eada;
+	--journey-button-focus: #00547c;
+	background-color: var(--journey-button-background);
+	color: var(--journey-button-label);
+	transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.journeyStartButton:hover {
+		background-color: var(--journey-button-hover);
+	}
+}
+
+.journeyStartButton:active {
+	background-color: var(--journey-button-pressed);
+	transition-duration: 0ms;
+}
+
+.journeyStartButton:focus-visible {
+	outline: 3px solid var(--journey-button-focus);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.journeyStartButton {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.journeyStartButton {
+		border-color: ButtonText;
+	}
+
+	.journeyStartButton:focus-visible {
+		outline-color: Highlight;
+	}
+}
+
+@container journey-entry (min-width: 32rem) {
+	.journeyIntro .credits {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+	.journeyIntro .journeyStartButton {
+		grid-column: 2;
+	}
+	.journeyIntro .socials {
+		grid-column: 3;
+		justify-self: end;
+	}
+	.journeyIntro .tutorial {
+		display: block;
+	}
+}

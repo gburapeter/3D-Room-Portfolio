@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { SheetProvider, PerspectiveCamera } from "@theatre/r3f";
 import { getProject, onChange } from "@theatre/core";
 import Experience from "./components/Experience";
+import JourneyIntro from "./components/TextContent/JourneyIntro";
 import { Loader, ScrollControls } from "@react-three/drei";
 import demoProjectState from "./finalstate.json";
 import useSound from "use-sound";
@@ -36,16 +37,17 @@ export default function App() {
 		};
 	}, [play, stop, sound]);
 
-	const [pages, setPages] = useState(0);
-	const [enabled, setEnabled] = useState(false);
+	const [introPhase, setIntroPhase] = useState("ready");
+	const hasStarted = introPhase !== "ready";
+	const introComplete = introPhase === "complete";
 	return (
 		<>
 			<Loader />
 
-			<Canvas shadows>
+			<Canvas shadows inert={hasStarted ? undefined : ""}>
 				<ScrollControls
-					enabled={enabled}
-					pages={pages}
+					enabled={hasStarted}
+					pages={hasStarted ? 22 : 0}
 					damping={1}
 					maxSpeed={0.1}
 				>
@@ -58,13 +60,17 @@ export default function App() {
 							fov={75}
 						/>
 
-						<Experience
-							setPages={setPages}
-							setEnabled={setEnabled}
-						/>
+						<Experience introComplete={introComplete} />
 					</SheetProvider>
 				</ScrollControls>
 			</Canvas>
+			{!introComplete && (
+				<JourneyIntro
+					isLeaving={hasStarted}
+					onStart={() => setIntroPhase("leaving")}
+					onComplete={() => setIntroPhase("complete")}
+				/>
+			)}
 		</>
 	);
 }

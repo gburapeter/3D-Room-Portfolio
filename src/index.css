@@ -6,6 +6,7 @@
 html,
 body,
 #root {
+	--portfolio-surface: rgb(213, 204, 220);
 	width: 100dvw;
 	height: 100dvh;
 	min-height: 100dvh;
@@ -14,8 +15,13 @@ body,
 	background-repeat: no-repeat;
 	background-attachment: fixed;
 	background-size: cover; */
-	background-color: rgb(213, 204, 220);
+	background-color: var(--portfolio-surface);
 	color: #ffffff;
 	font-family: "Habibi", serif !important;
 	font-family: "Prompt", sans-serif !important;
+}
+
+#root {
+	position: relative;
+	isolation: isolate;
 }
