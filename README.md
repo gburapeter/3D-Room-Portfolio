@@ -8,7 +8,7 @@ Enter the studio built in Blender and scroll past the record player, desk and ch
 
 ## Run locally
 
-Use Node.js 24 and Bun 1.4.5. From the repository root, run
+Use Node.js 24. This project was tested locally with Bun 1.4.5. From the repository root, run
 
 ```bash
 bun ci
