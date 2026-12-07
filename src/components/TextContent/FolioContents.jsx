@@ -89,6 +89,19 @@ const PROJECTS = [
 		],
 	},
 	{
+		title: "Straight Outta Los Santos",
+		category: "Research paper, University of Gothenburg",
+		summary:
+			"Ezeilo Victor and I studied how Grand Theft Auto: San Andreas portrays 1990s Los Angeles through its radio stations, police wanted levels and gang territories.",
+		links: [
+			{
+				label: "Read paper (PDF)",
+				href: "/straight-outta-los-santos.pdf",
+				ariaLabel: "Read Straight Outta Los Santos (PDF, opens in a new tab)",
+			},
+		],
+	},
+	{
 		title: "Progressive Web Applications",
 		category: "Guided Individual Study",
 		summary:
@@ -125,19 +138,6 @@ const PROJECTS = [
 				label: "GitHub",
 				href: "https://github.com/gburapeter/3D-Room-Portfolio",
 				ariaLabel: "GitHub repository for this 3D studio portfolio (opens in a new tab)",
-			},
-		],
-	},
-	{
-		title: "Straight Outta Los Santos",
-		category: "Research paper, University of Gothenburg",
-		summary:
-			"Ezeilo Victor and I studied how Grand Theft Auto: San Andreas portrays 1990s Los Angeles through its radio stations, police wanted levels and gang territories.",
-		links: [
-			{
-				label: "Read paper (PDF)",
-				href: "/straight-outta-los-santos.pdf",
-				ariaLabel: "Read Straight Outta Los Santos (PDF, opens in a new tab)",
 			},
 		],
 	},
