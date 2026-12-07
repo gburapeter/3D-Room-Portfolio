@@ -3,11 +3,11 @@ import { useCurrentSheet } from "@theatre/r3f";
 import { useFrame, useThree } from "@react-three/fiber";
 import { val } from "@theatre/core";
 import { easing } from "maath";
-import { RoomVersion1 } from "./Models/Roomversion1";
-import { applyCameraFraming, getActiveStopIndex } from "../utils/cameraFraming";
+import { StudioRoom } from "./room/StudioRoom";
+import { applyCameraFraming, getActiveStopIndex } from "./cameraFraming";
 
 const ENTER_DURATION_SEC = 0.62;
-export default function Experience({ introPhase, journeyRef, reading, welcomeFrame,
+export default function StudioScene({ introPhase, journeyRef, reading, welcomeFrame,
 	reducedMotion, onFirstFrame, onEnterSettled, onStopChange, onNativeJourneyPosition }) {
 	const sheet = useCurrentSheet();
 	const camera = useThree(state => state.camera);
@@ -80,7 +80,7 @@ export default function Experience({ introPhase, journeyRef, reading, welcomeFra
 	return <>
 		<ambientLight intensity={0.95} color="#fff3e4" />
 		<directionalLight position={[4, 7, 5]} intensity={1.05} color="#fff1df" />
-		<Suspense fallback={null}><RoomVersion1 onReady={handleRoomReady} reducedMotion={reducedMotion}
+		<Suspense fallback={null}><StudioRoom onReady={handleRoomReady} reducedMotion={reducedMotion}
 			tvActive={introPhase !== "ready"} tvPaused={reading || introPhase === "returning"} /></Suspense>
 	</>;
 }

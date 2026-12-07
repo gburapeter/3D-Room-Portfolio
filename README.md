@@ -19,6 +19,10 @@ Open the local URL printed by Vite.
 
 ## How the tour works
 
-- [StudioStage](src/components/StudioStage.jsx) shows a still image while the React Three Fiber scene loads. If WebGL fails, the welcome screen offers a direct route to the CV.
-- [Experience](src/components/Experience.jsx) sets the Theatre.js playhead from the scroll position. That same playhead drives the camera and the rising CV bookmark.
-- [FolioContents](src/components/TextContent/FolioContents.jsx) holds the work history, projects and paper links. The CV is HTML, so you can select its text and follow its links with the keyboard.
+- [StudioStage](src/studio/StudioStage.jsx) shows a still image while the React Three Fiber scene loads. If WebGL fails, the welcome screen offers a direct route to the CV.
+- [StudioScene](src/studio/StudioScene.jsx) sets the Theatre.js playhead from the scroll position. That same playhead drives the camera and the rising CV bookmark.
+- [FolioContents](src/cv/FolioContents.jsx) holds the work history, projects and paper links. The CV is HTML, so you can select its text and follow its links with the keyboard.
+
+## Browser test
+
+Run `bunx playwright install chromium` once, then `bun run test:e2e`. The test starts a local production build, enters the studio, scrolls to the CV and opens the research paper. Set `PLAYWRIGHT_BASE_URL` to test an existing preview.

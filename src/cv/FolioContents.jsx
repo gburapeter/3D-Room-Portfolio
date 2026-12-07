@@ -4,7 +4,7 @@ import {
 	EmailSquareIcon,
 	GitHubSquareIcon,
 	LinkedInSquareIcon,
-} from "../Icons";
+} from "../components/Icons";
 import "./CvFolio.css";
 
 const EXPERIENCE = [

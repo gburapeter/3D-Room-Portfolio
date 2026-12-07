@@ -2,10 +2,10 @@ import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import { SheetProvider, PerspectiveCamera } from "@theatre/r3f";
 import { getProject } from "@theatre/core";
-import Experience from "./Experience";
-import demoProjectState from "../finalstate.json";
+import StudioScene from "./StudioScene";
+import studioTimeline from "./studio-timeline.json";
 
-const demoSheet = getProject("Demo Project", { state: demoProjectState }).sheet("Demo Sheet");
+const demoSheet = getProject("Demo Project", { state: studioTimeline }).sheet("Demo Sheet");
 
 export default function StudioCanvas({
 	introPhase,
@@ -50,7 +50,7 @@ export default function StudioCanvas({
 					rotation={[-0.7, 0.46, 0.36]}
 					fov={75}
 				/>
-				<Experience
+				<StudioScene
 					introPhase={introPhase}
 					journeyRef={journeyRef}
 					reading={reading}

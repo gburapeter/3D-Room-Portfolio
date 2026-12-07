@@ -3,8 +3,8 @@ import {
 	EmailSquareIcon,
 	GitHubSquareIcon,
 	LinkedInSquareIcon,
-} from "../Icons";
-import { STUDIO_CHAPTERS } from "../../utils/cameraFraming";
+} from "../components/Icons";
+import { STUDIO_CHAPTERS } from "./cameraFraming";
 import "./JourneyIntro.css";
 
 let hasPlayedWelcomeIntro = false;

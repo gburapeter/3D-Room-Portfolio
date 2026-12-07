@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
 import FolioContents from "./FolioContents";
-import { INPUT_PAGES, PAPER_START, PAPER_TRAVEL, scrollForPaperTop } from "../../utils/journeyTiming";
+import { INPUT_PAGES, PAPER_START, PAPER_TRAVEL, scrollForPaperTop } from "../studio/journeyTiming";
 import "./CvFolio.css";
 
 const clamp = value => Math.min(1, Math.max(0, value));

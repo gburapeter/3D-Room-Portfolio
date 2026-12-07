@@ -5,7 +5,7 @@ import { createLacquerEdge, groupPaintedSlab } from "./coffeeTableFinish";
 import { useGLTF } from "@react-three/drei";
 import { editable as e, useCurrentSheet } from "@theatre/r3f";
 import roomUrl from "../../assets/room/RoomVersion1.glb?url";
-import { VINYL_SPIN_START } from "../../utils/journeyTiming";
+import { VINYL_SPIN_START } from "../journeyTiming";
 import { useRoomMaterials } from "./useRoomMaterials";
 import { TvScreen } from "./TvScreen";
 
@@ -28,7 +28,7 @@ function StaticGlbMesh({ node, material, name }) {
 	);
 }
 
-export function RoomVersion1({
+export function StudioRoom({
 	onReady,
 	reducedMotion,
 	tvActive = false,
