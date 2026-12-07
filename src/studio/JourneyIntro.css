@@ -24,7 +24,7 @@
 	pointer-events: none;
 }
 
-/* One-shot cold-visit editorial entrance wave (animates inner children so header/footer bounds never shift) */
+/* Animate the children so the header and footer measurements stay stable. */
 .nocturneWelcome--intro .nocturneIdentity {
 	animation: welcomeHeaderIn 420ms var(--ease-out) 40ms both;
 }
@@ -236,7 +236,6 @@ button.nocturnePrimaryCta[aria-busy="true"] {
 	}
 }
 
-/* Exploring HUD (post-entry minimal chrome) */
 .nocturneHud {
 	position: fixed;
 	inset: 0;
@@ -293,7 +292,6 @@ button.nocturneHudButton {
 	--dt-sweep-fill: var(--nocturne-surface-hover);
 }
 
-/* Stable width + blur-masked text swap + 3-bar vinyl equalizer */
 button.nocturneAudioBtn {
 	min-width: 128px;
 	justify-content: center;
@@ -410,7 +408,6 @@ button.nocturneAudioBtn {
 	}
 }
 
-/* Descending hairline scroll cue (shown once after unlock) */
 .nocturneScrollCue {
 	position: fixed;
 	left: 50%;

@@ -77,7 +77,6 @@ export function StudioRoom({
 				<StaticGlbMesh node={nodes.Room_Exterior_Shell} material={materials.shellExterior} />
 				<TvScreen active={tvActive} paused={tvPaused} reducedMotion={reducedMotion} />
 
-				{/* 3) Xbox Controllers on Coffee Table */}
 				<group
 					name="XBOX2KAR"
 					position={nodes.XBOX2KAR.position}
@@ -93,7 +92,6 @@ export function StudioRoom({
 					<StaticGlbMesh node={nodes.Cube001} material={materials.controller} />
 				</group>
 
-				{/* 4) Animated Vinyl Turntable Hierarchy (Theatre.js: VinylPlate, VinylCylinder, VinylGraffiti) */}
 				<group
 					name="Vinyl_Player_41*33*12"
 					position={nodes["Vinyl_Player_41*33*12"].position}
@@ -169,7 +167,6 @@ export function StudioRoom({
 					</e.group>
 				</group>
 
-				{/* 5) Desk Interactive Displays & Peripherals (Curved MSI Screen, MacBook, Apple Keyboard, Mouse) */}
 				<mesh
 					name="MonitorScreen"
 					geometry={nodes.MonitorScreen.geometry}
@@ -203,7 +200,6 @@ export function StudioRoom({
 				<StaticGlbMesh node={nodes.Top} material={materials.mouseShell} />
 				<StaticGlbMesh node={nodes.Wheel} material={materials.mouseWheel} />
 
-				{/* 6) Ruy Lopez Animated Chess Set (30 pieces + crisp 8x8 wooden board overlay) */}
 				<mesh
 					name="ChessboardTop"
 					position={[0.949, 1.261, 1.054]}

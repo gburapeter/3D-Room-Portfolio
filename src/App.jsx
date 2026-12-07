@@ -81,7 +81,6 @@ export default function App() {
 		return () => cancelAnimationFrame(frame);
 	}, [enterRequested, mountRoom]);
 
-	// The HTML CV remains usable if a first frame cannot be rendered.
 	const handleWebglFailure = useCallback(() => {
 		stop();
 		setEnterRequested(false);

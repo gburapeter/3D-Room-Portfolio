@@ -77,7 +77,6 @@ button {
 	outline-offset: 3px;
 }
 
-/* Custom subtle scrollbars matching Nocturne slate */
 ::-webkit-scrollbar {
 	width: 8px;
 	height: 8px;

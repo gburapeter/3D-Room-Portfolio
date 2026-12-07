@@ -38,16 +38,13 @@ void main() {
 
 	if (uHasTexture > 0.5) {
 		vec3 tex = texture2D(uMap, vUv).rgb;
-		// Subtle nocturne calibration so the TV belongs inside the warm dim studio
 		tex *= vec3(0.95, 0.94, 0.91);
-		// Soft inner-bezel vignette (darkens outer 6% edge so the glass sits recessed)
 		vec2 edge = smoothstep(vec2(0.0), vec2(0.045, 0.06), vUv)
 			* smoothstep(vec2(0.0), vec2(0.045, 0.06), 1.0 - vUv);
 		float vignette = mix(0.84, 1.0, edge.x * edge.y);
 		baseColor = tex * vignette;
 	}
 
-	// View-angle glass sheen (subtle Fresnel reflection of warm room ambiance)
 	vec3 viewDir = normalize(cameraPosition - vWorldPos);
 	float ndotv = clamp(dot(normalize(vNormalW), viewDir), 0.0, 1.0);
 	float grazing = 1.0 - ndotv;

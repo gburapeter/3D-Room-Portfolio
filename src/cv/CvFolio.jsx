@@ -121,8 +121,7 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 	function onPaperFocus(event) {
 		if (fallback) return;
 		interruptClose();
-		// Pointer dismissal holds the reading offset on the inner content. Restore
-		// its natural position before calculating where keyboard focus should land.
+		// Undo the close offset before measuring the focused link.
 		if (returnDepth.current) {
 			returnDepth.current = 0;
 			contents.current.style.removeProperty("transform");

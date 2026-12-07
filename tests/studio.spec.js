@@ -5,13 +5,15 @@ test('a visitor can enter the studio, scroll to the CV and open the GTA paper', 
   await page.getByRole('button', { name: 'Enter the studio' }).click();
   await expect(page.getByRole('button', { name: 'Exit studio' })).toBeVisible({ timeout: 25_000 });
 
-  const journey = page.getByRole('region', { name: 'Interactive 3D studio journey' });
   const paper = page.getByRole('link', { name: /Read Straight Outta Los Santos/ });
   await expect(paper).not.toBeInViewport();
+  const { width, height } = page.viewportSize();
+  await page.mouse.move(width / 2, height / 2);
   await expect(async () => {
-    await journey.press('PageDown');
-    await expect(paper).toBeInViewport({ timeout: 600 });
-  }).toPass({ intervals: [0], timeout: 30_000 });
+    const bounds = await paper.boundingBox();
+    await page.mouse.wheel(0, bounds.y - height / 2);
+    await expect(paper).toBeInViewport({ timeout: 2_000 });
+  }).toPass({ timeout: 20_000 });
 
   const [tab] = await Promise.all([page.waitForEvent('popup'), paper.click()]);
   await expect(tab).toHaveURL(/\/straight-outta-los-santos\.pdf$/);

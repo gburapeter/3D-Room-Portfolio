@@ -27,7 +27,6 @@ function createChessboardTexture() {
 	canvas.width = size;
 	canvas.height = size;
 	const ctx = canvas.getContext("2d");
-	// Subtle warm walnut frame border
 	ctx.fillStyle = "#3f2a1a";
 	ctx.fillRect(0, 0, size, size);
 	const pad = 12;

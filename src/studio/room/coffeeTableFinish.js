@@ -27,8 +27,7 @@ export function createLacquerEdge() {
 	const rounded = new RoundedBoxGeometry(0.96, 0.05, 1.22, 3, 0.008);
 	const normal = rounded.getAttribute("normal");
 	const kept = [];
-	// The six flat patches already exist in the baked model. Only bridge the
-	// eight-millimetre steps so their normals turn continuously into the light.
+	// Bridge the 8 mm gaps between the six baked faces to round the highlight.
 	const a = new THREE.Vector3();
 	const b = new THREE.Vector3();
 	const c = new THREE.Vector3();
