@@ -8,14 +8,14 @@ Enter the studio built in Blender and scroll past the record player, desk and ch
 
 ## Run locally
 
-Use Node.js 24 and Yarn Classic (1.x). Run these commands from the repository root.
+Use Node.js 24 and Bun 1.4.5. From the repository root, run:
 
 ```sh
-yarn install --frozen-lockfile
-yarn dev
+bun ci
+bun run dev
 ```
 
-Open the local URL printed by Vite. To try the production build, run `yarn build` followed by `yarn preview`.
+Open the local URL printed by Vite. Run `bun run lint` to check the source. To preview a production build, run `bun run build` followed by `bun run preview`.
 
 ## How the tour works
 
