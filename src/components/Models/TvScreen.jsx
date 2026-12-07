@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useThree } from "@react-three/fiber";
+import { Suspense, useCallback, useEffect, useMemo, useRef } from "react";
+import { useLoader, useThree } from "@react-three/fiber";
+import SceneErrorBoundary from "../SceneErrorBoundary";
 import * as THREE from "three";
 
 const TV_POSITION = [-4.2977, 1.88592, 0.57117];
@@ -66,6 +67,23 @@ function pickSupportedVideoSource(videoEl) {
 	return VIDEO_MP4_URL;
 }
 
+function TvPoster({ onTexture }) {
+	const image = useLoader(THREE.ImageLoader, POSTER_URL);
+	useEffect(() => {
+		const texture = new THREE.Texture(image);
+		texture.colorSpace = THREE.SRGBColorSpace;
+		texture.minFilter = THREE.LinearFilter;
+		texture.generateMipmaps = false;
+		texture.needsUpdate = true;
+		onTexture(texture);
+		return () => {
+			onTexture(null);
+			texture.dispose();
+		};
+	}, [image, onTexture]);
+	return null;
+}
+
 export function TvScreen({ active = false, paused = false, reducedMotion = false }) {
 	const videoRef = useRef(null);
 	const posterTexRef = useRef(null);
@@ -98,27 +116,9 @@ export function TvScreen({ active = false, paused = false, reducedMotion = false
 		invalidate();
 	}, [invalidate, material]);
 
-	useEffect(() => {
-		let cancelled = false;
-		new THREE.TextureLoader().load(POSTER_URL, (texture) => {
-			if (cancelled) {
-				texture.dispose();
-				return;
-			}
-			texture.colorSpace = THREE.SRGBColorSpace;
-			texture.minFilter = THREE.LinearFilter;
-			texture.magFilter = THREE.LinearFilter;
-			texture.generateMipmaps = false;
-			posterTexRef.current = texture;
-			if (!material.uniforms.uMap.value?.isVideoTexture) displayTexture(texture);
-		}, undefined, () => {
-			if (!cancelled && !videoRef.current) displayTexture(null);
-		});
-		return () => {
-			cancelled = true;
-			posterTexRef.current?.dispose();
-			posterTexRef.current = null;
-		};
+	const handlePosterTexture = useCallback((texture) => {
+		posterTexRef.current = texture;
+		if (!material.uniforms.uMap.value?.isVideoTexture) displayTexture(texture);
 	}, [displayTexture, material]);
 
 	useEffect(() => {
@@ -205,6 +205,11 @@ export function TvScreen({ active = false, paused = false, reducedMotion = false
 			material={material}
 		>
 			<planeGeometry args={TV_SIZE} />
+			<SceneErrorBoundary>
+				<Suspense fallback={null}>
+					<TvPoster onTexture={handlePosterTexture} />
+				</Suspense>
+			</SceneErrorBoundary>
 		</mesh>
 	);
 }

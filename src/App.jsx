@@ -1,12 +1,11 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { JourneyHud, JourneyWelcome } from "./components/TextContent/JourneyIntro";
 import CvFolio from "./components/TextContent/CvFolio";
 import NuTone from "./assets/nu-logic.mp3";
 import roomUrl from "./assets/room/RoomVersion1.glb?url";
 import { useStudioPlayback } from "./utils/useStudioPlayback";
 import { computeWelcomeFrame } from "./utils/cameraFraming";
-
-const StudioCanvas = lazy(() => import("./components/StudioCanvas"));
+import StudioStage from "./components/StudioStage";
 
 const STUDIO_LOAD_TIMEOUT_MS = 20_000;
 const COLD_STUDIO_LOAD_TIMEOUT_MS = 40_000;
@@ -19,28 +18,6 @@ function preloadRoomModel() {
 	link.crossOrigin = "anonymous";
 	link.href = roomUrl;
 	document.head.append(link);
-}
-
-class CanvasErrorBoundary extends Component {
-	constructor(props) {
-		super(props);
-		this.state = { hasError: false };
-	}
-
-	static getDerivedStateFromError() {
-		return { hasError: true };
-	}
-
-	componentDidCatch() {
-		this.props.onError?.();
-	}
-
-	render() {
-		if (this.state.hasError) {
-			return null;
-		}
-		return this.props.children;
-	}
 }
 
 function usePrefersReducedMotion() {
@@ -197,8 +174,6 @@ export default function App() {
 		setHasScrolled(true);
 	}, []);
 
-	const hideWelcomeCanvas = (introPhase === "ready" || revealing) && welcomeFrame.hideRoom;
-	const showPoster = (!roomReady || webglFailed) && !hideWelcomeCanvas;
 	const exploring = introPhase === "exploring";
 	const enteringJourney = enterRequested || introPhase === "entering";
 
@@ -214,47 +189,22 @@ export default function App() {
 				onEnded={() => setIsAudioPlaying(false)}
 				onError={() => setIsAudioPlaying(false)}
 			/>
-			<div className="studioStageWrap">
-				{/* The poster and the first camera frame share the same framing. */}
-				{showPoster && (
-					<div
-						className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
-						aria-hidden="true"
-					>
-						<img
-							src="/static/poster-time0.webp"
-							alt=""
-							decoding="async"
-							style={{
-								position: "absolute",
-								maxWidth: "none",
-								...welcomeFrame.posterStyle,
-							}}
-						/>
-					</div>
-				)}
-
-				{mountRoom && !webglFailed && (
-					<CanvasErrorBoundary onError={handleWebglFailure}>
-						<Suspense fallback={null}>
-							<StudioCanvas
-								introPhase={revealing ? "ready" : introPhase}
-								journeyRef={journeyRef}
-								reading={reading}
-								welcomeFrame={welcomeFrame}
-								reducedMotion={reducedMotion}
-								roomReady={roomReady}
-								hideWelcomeCanvas={hideWelcomeCanvas}
-								onCanvas={setCanvasEl}
-								onFirstFrame={handleFirstFrame}
-								onEnterSettled={handleEnterSettled}
-								onStopChange={setActiveStop}
-								onNativeJourneyPosition={handleNativeJourneyPosition}
-							/>
-						</Suspense>
-					</CanvasErrorBoundary>
-				)}
-			</div>
+			<StudioStage
+				introPhase={introPhase}
+				mountRoom={mountRoom}
+				roomReady={roomReady}
+				webglFailed={webglFailed}
+				welcomeFrame={welcomeFrame}
+				onError={handleWebglFailure}
+				journeyRef={journeyRef}
+				reading={reading}
+				reducedMotion={reducedMotion}
+				onCanvas={setCanvasEl}
+				onFirstFrame={handleFirstFrame}
+				onEnterSettled={handleEnterSettled}
+				onStopChange={setActiveStop}
+				onNativeJourneyPosition={handleNativeJourneyPosition}
+			/>
 
 			<span className="sr-only" role="status">{enterRequested ? "Loading the 3D studio" : ""}</span>
 			{(exploring || returning) ? (
