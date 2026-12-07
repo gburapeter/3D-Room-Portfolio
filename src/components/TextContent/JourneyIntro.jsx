@@ -129,10 +129,6 @@ export function JourneyWelcome({
 						Full-stack engineer, 3D web &amp; AI systems
 					</p>
 				</div>
-
-				<div className="nocturneStatusGroup">
-					<span className="nocturneLocation">Denmark / Remote</span>
-				</div>
 			</header>
 
 			<footer ref={footerRef} className="nocturneFooter">

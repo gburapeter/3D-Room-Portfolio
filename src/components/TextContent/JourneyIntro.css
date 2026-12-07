@@ -25,8 +25,7 @@
 }
 
 /* One-shot cold-visit editorial entrance wave (animates inner children so header/footer bounds never shift) */
-.nocturneWelcome--intro .nocturneIdentity,
-.nocturneWelcome--intro .nocturneStatusGroup {
+.nocturneWelcome--intro .nocturneIdentity {
 	animation: welcomeHeaderIn 420ms var(--ease-out) 40ms both;
 }
 
@@ -90,22 +89,6 @@
 	font-weight: 400;
 	letter-spacing: 0;
 	color: var(--nocturne-ink-muted);
-}
-
-.nocturneStatusGroup {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.75rem 1.25rem;
-}
-
-.nocturneLocation {
-	font-family: var(--font-sans);
-	font-size: var(--text-sm);
-	font-weight: 400;
-	letter-spacing: 0;
-	color: var(--nocturne-ink-muted);
-	white-space: nowrap;
 }
 
 .nocturneFooter {
@@ -504,10 +487,6 @@ button.nocturneAudioBtn {
 }
 
 @media (max-width: 600px) {
-	.nocturneLocation {
-		display: none;
-	}
-
 	.nocturneHudRail .nocturneChapterItem {
 		padding: 0.3rem 0.35rem;
 		font-size: var(--text-xs);
@@ -526,7 +505,6 @@ button.nocturneAudioBtn {
 	}
 
 	.nocturneWelcome--intro .nocturneIdentity,
-	.nocturneWelcome--intro .nocturneStatusGroup,
 	.nocturneWelcome--intro .nocturneFooter,
 	.nocturneHud,
 	.nocturneEq.is-playing .nocturneEqBar {
