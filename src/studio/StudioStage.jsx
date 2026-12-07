@@ -5,8 +5,9 @@ const StudioCanvas = lazy(() => import("./StudioCanvas"));
 
 export default function StudioStage({ introPhase, mountRoom, roomReady, webglFailed, welcomeFrame, onError, ...canvasProps }) {
 	const cameraPhase = introPhase === "revealing" ? "ready" : introPhase;
-	const hideWelcomeCanvas = cameraPhase === "ready" && welcomeFrame.hideRoom;
-	const showPoster = (!roomReady || webglFailed) && !hideWelcomeCanvas;
+	const hideWelcomeRoom = cameraPhase === "ready" && welcomeFrame.hideRoom;
+	const showPoster = !hideWelcomeRoom && (!roomReady || webglFailed);
+	const shouldMountCanvas = mountRoom && !webglFailed;
 
 	return (
 		<div className="studioStageWrap">
@@ -16,11 +17,11 @@ export default function StudioStage({ introPhase, mountRoom, roomReady, webglFai
 						style={{ position: "absolute", maxWidth: "none", ...welcomeFrame.posterStyle }} />
 				</div>
 			)}
-			{mountRoom && !webglFailed && (
+			{shouldMountCanvas && (
 				<SceneErrorBoundary onError={onError}>
 					<Suspense fallback={null}>
 						<StudioCanvas {...canvasProps} introPhase={cameraPhase} roomReady={roomReady}
-							hideWelcomeCanvas={hideWelcomeCanvas} welcomeFrame={welcomeFrame} />
+							hideWelcomeRoom={hideWelcomeRoom} welcomeFrame={welcomeFrame} />
 					</Suspense>
 				</SceneErrorBoundary>
 			)}

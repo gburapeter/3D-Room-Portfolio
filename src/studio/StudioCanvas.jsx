@@ -14,7 +14,7 @@ export default function StudioCanvas({
 	welcomeFrame,
 	reducedMotion,
 	roomReady,
-	hideWelcomeCanvas,
+	hideWelcomeRoom,
 	onCanvas,
 	onFirstFrame,
 	onEnterSettled,
@@ -38,7 +38,7 @@ export default function StudioCanvas({
 			style={{
 				position: "relative",
 				zIndex: 2,
-				opacity: roomReady && !hideWelcomeCanvas ? 1 : 0,
+				opacity: roomReady && !hideWelcomeRoom ? 1 : 0,
 			}}
 			aria-hidden="true"
 		>
