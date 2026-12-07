@@ -1,81 +1,253 @@
+import { useEffect, useRef, useState } from "react";
+import {
+	EmailSquareIcon,
+	GitHubSquareIcon,
+	LinkedInSquareIcon,
+} from "../Icons";
+import { STUDIO_CHAPTERS } from "../../utils/cameraFraming";
 import "./JourneyIntro.css";
-export default function JourneyIntro({ isLeaving, onStart, onComplete }) {
-	const finishRelease = (event) => {
-		if (isLeaving && event.target === event.currentTarget && event.propertyName.endsWith("backdrop-filter")) {
-			onComplete();
-		}
-	};
+
+let hasPlayedWelcomeIntro = false;
+
+const SOCIAL_LINKS = [
+	{
+		name: "GitHub",
+		href: "https://github.com/gburapeter",
+		ariaLabel: "GitHub profile (opens in a new tab)",
+		external: true,
+		Icon: GitHubSquareIcon,
+	},
+	{
+		name: "LinkedIn",
+		href: "https://www.linkedin.com/in/p%C3%A9ter-ghiurutan-bura-2765a41a2/",
+		ariaLabel: "LinkedIn profile (opens in a new tab)",
+		external: true,
+		Icon: LinkedInSquareIcon,
+	},
+	{
+		name: "Email",
+		href: "mailto:gburapeti@gmail.com",
+		ariaLabel: "Send email to gburapeti@gmail.com",
+		external: false,
+		Icon: EmailSquareIcon,
+	},
+];
+
+function SocialLink({ name, href, ariaLabel, external, Icon }) {
+	return (
+		<a
+			href={href}
+			target={external ? "_blank" : undefined}
+			rel={external ? "noopener noreferrer" : undefined}
+			aria-label={ariaLabel}
+			className="nocturneSocialLink"
+		>
+			<Icon size={20} />
+			<span className="sr-only">{name}</span>
+		</a>
+	);
+}
+
+function ChapterStatus({ label, className, currentChapter }) {
+	const showsProgress = currentChapter !== undefined;
 
 	return (
-		<>
-			<div
-				className={`journeyBlur transition duration-1000 ease-in-out motion-reduce:duration-[1ms] ${isLeaving ? "backdrop-blur-none" : "backdrop-blur-md"}`}
-				onTransitionEnd={finishRelease}
-			/>
-			{!isLeaving && (
-				<div className="journeyIntro">
-					<div className="journeyIntroHeader">
-						<div className="personalName text-[#00547C]">
-							<h2>
-								Ghiurutan-Bura
-								<br />
-								Péter
-							</h2>
+		<ol className={className} aria-label={label}>
+			{STUDIO_CHAPTERS.map((stop, index) => {
+				const isCurrent = currentChapter === index;
+				const itemClass = isCurrent ? "nocturneChapterItem is-active" : "nocturneChapterItem";
 
-							<div className="pt-2 role text-gray-900">
-								Full-stack developer
-							</div>
+				return (
+					<li key={stop.id} className={itemClass} aria-current={isCurrent ? "step" : undefined}>
+						{showsProgress && <span className="nocturneChapterNum">{stop.index}</span>}
+						<span className="nocturneChapterLabel">{stop.label}</span>
+					</li>
+				);
+			})}
+		</ol>
+	);
+}
+
+export function JourneyWelcome({
+	isEntering,
+	studioLoading,
+	webglFailed,
+	onStart,
+	onWarmStudio,
+	onOpenCv,
+	onMeasureChrome,
+	fallbackCtaRef,
+}) {
+	const headerRef = useRef(null);
+	const footerRef = useRef(null);
+	const [shouldPlayIntro] = useState(() => !hasPlayedWelcomeIntro);
+
+	useEffect(() => {
+		hasPlayedWelcomeIntro = true;
+	}, []);
+
+	const welcomeClass = [
+		"nocturneWelcome",
+		shouldPlayIntro ? "nocturneWelcome--intro" : "",
+		isEntering ? "nocturneWelcome--leaving" : "",
+	]
+		.filter(Boolean)
+		.join(" ");
+
+	useEffect(() => {
+		if (isEntering) return;
+		const measure = () => {
+			const headerRect = headerRef.current?.getBoundingClientRect();
+			const footerRect = footerRef.current?.getBoundingClientRect();
+			onMeasureChrome({
+				width: window.innerWidth,
+				height: window.innerHeight,
+				headerBottom: headerRect ? headerRect.bottom : 112,
+				footerTop: footerRect ? footerRect.top : window.innerHeight - 108,
+			});
+		};
+		measure();
+		const observer = new ResizeObserver(measure);
+		if (headerRef.current) observer.observe(headerRef.current);
+		if (footerRef.current) observer.observe(footerRef.current);
+		window.addEventListener("resize", measure);
+		return () => {
+			observer.disconnect();
+			window.removeEventListener("resize", measure);
+		};
+	}, [isEntering, onMeasureChrome]);
+
+	return (
+		<div
+			className={welcomeClass}
+			inert={isEntering || studioLoading ? "" : undefined}
+		>
+			<header ref={headerRef} className="nocturneHeader">
+				<div className="nocturneIdentity">
+					<h1 className="nocturneName">Peter Ghiurutan-Bura</h1>
+					<p className="nocturneRole">
+						Full-stack engineer, 3D web &amp; AI systems
+					</p>
+				</div>
+
+				<div className="nocturneStatusGroup">
+					<span className="nocturneLocation">Denmark / Remote</span>
+				</div>
+			</header>
+
+			<footer ref={footerRef} className="nocturneFooter">
+				{!webglFailed ? (
+					<ChapterStatus className="nocturneChapters" label="Studio journey stops" />
+				) : (
+					<div className="nocturneChapters" aria-hidden="true" />
+				)}
+
+				<div className="nocturneCtaWrap">
+					{webglFailed ? (
+						<div className="nocturneFallback">
+							<p className="nocturneFallbackNote">
+								3D studio unavailable on this device. Open the CV and projects
+								below.
+							</p>
+							<button
+								ref={fallbackCtaRef}
+								type="button"
+								className="nocturnePrimaryCta dt-sweep-btn"
+								onClick={(e) => onOpenCv(e.currentTarget)}
+							>
+								<span>Read CV &amp; projects</span>
+							</button>
 						</div>
-
-						<div className="tutorial text-gray-900">
-							<div className="flex flex-col items-center">
-								<span className="text-[#00547C] hint font-extrabold">
-									Hint:{" "}
-								</span>
-								<span className="text-left ">press the button</span>
-								<div className="flex items-center ">
-									<span className="mx-1">and</span>
-								</div>
-								<span className="text-left">keep scrolling slowly</span>
-							</div>
-						</div>
-					</div>
-
-					<div className="credits">
+					) : (
 						<button
-							className="journeyStartButton border font-bold rounded-full px-8 py-6 shadow-lg text-xl"
+							ref={fallbackCtaRef}
+							type="button"
+							className="nocturnePrimaryCta dt-sweep-btn"
+							aria-busy={studioLoading || undefined}
+							onPointerEnter={onWarmStudio}
+							onFocus={onWarmStudio}
 							onClick={onStart}
 						>
-							Start journey
+							<span className="relative">
+								<span className={studioLoading ? "invisible" : undefined}>Enter the studio</span>
+								{studioLoading && <span className="absolute inset-0 whitespace-nowrap">Loading studio…</span>}
+							</span>
 						</button>
-
-						<div className="socials flex flex-row gap-3 ">
-							<a
-								target="_blank"
-								href="https://github.com/gburapeter"
-								aria-label="GitHub profile (opens in a new tab)"
-							>
-								<img
-									className="w-12 h-12 transition duration-200 ease-in-out hover:scale-110"
-									src="/static/github-mark.png"
-									alt=""
-								/>
-							</a>
-							<a
-								target="_blank"
-								href="https://www.linkedin.com/in/p%C3%A9ter-ghiurutan-bura-2765a41a2/"
-								aria-label="LinkedIn profile (opens in a new tab)"
-							>
-								<img
-									className="w-12 h-12 transition duration-200 ease-in-out hover:scale-110"
-									src="/static/linkedin.png"
-									alt=""
-								/>
-							</a>
-						</div>
-					</div>
+					)}
 				</div>
-			)}
-		</>
+
+				<div className="nocturneSocials" aria-label="Social links">
+					{SOCIAL_LINKS.map((item) => (
+						<SocialLink key={item.name} {...item} />
+					))}
+				</div>
+			</footer>
+		</div>
+	);
+}
+
+export function JourneyHud({
+	activeStop,
+	hasScrolled,
+	vinylReached,
+	audioOn,
+	isObscured,
+	onToggleAudio,
+	onReturnWelcome,
+}) {
+	const scrollCueClass = hasScrolled ? "nocturneScrollCue is-hidden" : "nocturneScrollCue";
+	const hudClass = isObscured ? "nocturneHud is-obscured" : "nocturneHud";
+
+	return (
+		<div inert={isObscured ? "" : undefined} className={hudClass} aria-label="Studio navigation controls">
+			<h1 className="sr-only">Peter Ghiurutan-Bura — Interactive 3D Studio</h1>
+			<div className="nocturneHudTop">
+				<button
+					type="button"
+					className="nocturneHudButton dt-sweep-btn"
+					onClick={onReturnWelcome}
+				>
+					<span>Exit studio</span>
+				</button>
+
+				{vinylReached && (
+					<button
+						type="button"
+						className="nocturneHudButton nocturneAudioBtn dt-sweep-btn"
+						onClick={onToggleAudio}
+					>
+						<span className={audioOn ? "nocturneEq is-playing" : "nocturneEq"} aria-hidden="true">
+							<span className="nocturneEqBar" />
+							<span className="nocturneEqBar" />
+							<span className="nocturneEqBar" />
+						</span>
+						<span className="nocturneSwapSlot">
+							<span className={audioOn ? "nocturneSwapItem is-exit-up" : "nocturneSwapItem is-current"} aria-hidden={audioOn}>
+								Play audio
+							</span>
+							<span className={audioOn ? "nocturneSwapItem is-current" : "nocturneSwapItem is-exit-down"} aria-hidden={!audioOn}>
+								Mute audio
+							</span>
+						</span>
+					</button>
+				)}
+			</div>
+
+			<div
+				className={scrollCueClass}
+				aria-hidden="true"
+			>
+				<span className="nocturneScrollLabel">Scroll to explore</span>
+				<span className="nocturneScrollTrack">
+					<span className="nocturneScrollRunner" />
+				</span>
+			</div>
+
+			<ChapterStatus
+				className="nocturneHudRail"
+				label="Current studio section"
+				currentChapter={activeStop}
+			/>
+		</div>
 	);
 }

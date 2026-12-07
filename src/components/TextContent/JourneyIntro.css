@@ -1,140 +1,550 @@
-.journeyBlur,
-.journeyIntro {
+.nocturneWelcome {
 	position: absolute;
 	inset: 0;
-	height: 100%;
-	width: 100%;
-}
-
-.journeyBlur {
-	z-index: 1;
-	pointer-events: none;
-}
-
-.journeyIntro {
-	z-index: 2;
-	--intro-gutter: clamp(1.25rem, 6.5vw, 6rem);
-	container: journey-entry / inline-size;
+	z-index: 10;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	gap: 1.5rem;
-	box-sizing: border-box;
-	padding: clamp(1.25rem, 8vh, 5.5rem) var(--intro-gutter) clamp(1.5rem, 6.5vh, 5rem);
-	overflow: auto;
+	gap: 1rem;
+	padding: clamp(1rem, 3.2vh, 2.25rem) clamp(1rem, 3.5vw, 3rem);
+	overflow-y: auto;
+	pointer-events: none;
+	transition:
+		opacity 200ms var(--ease-out),
+		transform 220ms var(--ease-out);
 }
 
-.journeyIntroHeader {
-	display: flex;
-	justify-content: space-between;
-	align-items: flex-start;
-	gap: 2rem;
+.nocturneWelcome--leaving {
+	opacity: 0;
+	transform: translateY(-6px);
+}
+
+.nocturneHud.is-obscured {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* One-shot cold-visit editorial entrance wave (animates inner children so header/footer bounds never shift) */
+.nocturneWelcome--intro .nocturneIdentity,
+.nocturneWelcome--intro .nocturneStatusGroup {
+	animation: welcomeHeaderIn 420ms var(--ease-out) 40ms both;
+}
+
+.nocturneWelcome--intro .nocturneFooter {
+	animation: welcomeFooterIn 360ms var(--ease-out) 90ms both;
+}
+
+@keyframes welcomeHeaderIn {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes welcomeFooterIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.nocturneHeader,
+.nocturneFooter {
+	pointer-events: auto;
 	flex-shrink: 0;
 }
 
-.journeyIntro .personalName {
+.nocturneHeader {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+}
+
+.nocturneIdentity {
 	min-width: 0;
-	max-width: 32rem;
-	font-size: clamp(1.6rem, 3.2vw, 4rem);
+}
+
+.nocturneName {
+	margin: 0;
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: clamp(1.95rem, 4vw, 3.75rem);
+	line-height: 0.96;
+	letter-spacing: -0.025em;
+	color: var(--nocturne-ink);
 	overflow-wrap: anywhere;
 }
 
-.journeyIntro .personalName,
-.journeyIntro .tutorial {
-	background-color: var(--portfolio-surface);
+.nocturneRole {
+	margin: 0.45rem 0 0;
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	letter-spacing: 0;
+	color: var(--nocturne-ink-muted);
 }
 
-.journeyIntro h2 {
-	line-height: 1;
+.nocturneStatusGroup {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
 }
 
-.journeyIntro .role {
-	font-size: clamp(1rem, 1.8vw, 2.5rem);
+.nocturneLocation {
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	letter-spacing: 0;
+	color: var(--nocturne-ink-muted);
+	white-space: nowrap;
 }
 
-.journeyIntro .tutorial {
+.nocturneFooter {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	justify-items: center;
+	gap: 0.75rem;
+}
+
+.nocturneChapters {
 	display: none;
-	flex: 0 1 auto;
-	font-size: clamp(1rem, 1.5vw, 2rem);
+	align-items: center;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	user-select: none;
+	cursor: default;
 }
 
-.journeyIntro .hint {
-	font-size: clamp(1rem, 2.5vw, 2rem);
+.nocturneChapterItem {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.35rem 0.5rem;
+	color: var(--nocturne-ink-subtle);
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
-.journeyIntro .credits {
+.nocturneChapterNum {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background-color: transparent;
+	color: var(--nocturne-ink-subtle);
+	font-size: var(--text-xs);
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	transform: scale(0.94);
+	transition:
+		color 220ms var(--ease-editorial),
+		background-color 220ms var(--ease-editorial),
+		transform 240ms var(--ease-editorial);
+}
+
+.nocturneChapterLabel {
+	font-weight: 400;
+	transition: color 220ms var(--ease-editorial);
+}
+
+.nocturneChapterItem.is-active .nocturneChapterNum {
+	background-color: var(--nocturne-accent);
+	color: var(--nocturne-ground);
+	font-weight: 600;
+	transform: scale(1);
+}
+
+.nocturneChapterItem.is-active .nocturneChapterLabel {
+	color: var(--nocturne-ink);
+	font-weight: 500;
+}
+
+.nocturneCtaWrap {
+	display: flex;
+	justify-content: center;
+}
+
+.nocturneFallback {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 0.75rem;
-	flex-shrink: 0;
+	text-align: center;
 }
 
-.journeyIntro .socials {
-	min-width: max-content;
+.nocturneFallbackNote {
+	margin: 0;
+	font-size: var(--text-sm);
+	color: var(--nocturne-ink-muted);
+	max-width: 38ch;
 }
 
-.journeyIntro .socials > a {
-	flex-shrink: 0;
+button.nocturnePrimaryCta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 0.75rem 1.85rem;
+	border: 1px solid var(--nocturne-ink);
+	border-radius: 999px;
+	background-color: var(--nocturne-ink);
+	color: var(--nocturne-ground);
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	cursor: pointer;
+	box-shadow:
+		0 12px 28px rgba(0, 0, 0, 0.35),
+		0 2px 6px rgba(0, 0, 0, 0.28);
+	--dt-sweep-fill: #fff;
 }
 
-.journeyStartButton {
-	--journey-button-background: #00547c;
-	--journey-button-hover: #00466a;
-	--journey-button-pressed: #003958;
-	--journey-button-label: #f3eada;
-	--journey-button-focus: #00547c;
-	background-color: var(--journey-button-background);
-	color: var(--journey-button-label);
-	transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+button.nocturnePrimaryCta:active {
+	transform: scale(0.98);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+button.nocturnePrimaryCta[aria-busy="true"] {
+	opacity: 0.85;
+	cursor: progress;
+}
+
+.nocturneSocials {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.nocturneSocialLink {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
+	color: var(--nocturne-ink-subtle);
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.journeyStartButton:hover {
-		background-color: var(--journey-button-hover);
+	.nocturneSocialLink:hover {
+		color: var(--nocturne-ink);
 	}
 }
 
-.journeyStartButton:active {
-	background-color: var(--journey-button-pressed);
-	transition-duration: 0ms;
+/* Exploring HUD (post-entry minimal chrome) */
+.nocturneHud {
+	position: fixed;
+	inset: 0;
+	z-index: 12;
+	pointer-events: none;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: clamp(1rem, 3.2vh, 2.25rem) clamp(1rem, 3.5vw, 3rem);
+	animation: hudFadeIn 240ms var(--ease-editorial) backwards;
+	transition: opacity 200ms var(--ease-out);
 }
 
-.journeyStartButton:focus-visible {
-	outline: 3px solid var(--journey-button-focus);
-	outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.journeyStartButton {
-		transition: none;
+@keyframes hudFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
 	}
 }
 
-@media (forced-colors: active) {
-	.journeyStartButton {
-		border-color: ButtonText;
-	}
+.nocturneHudTop {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
 
-	.journeyStartButton:focus-visible {
-		outline-color: Highlight;
+.nocturneHud:not(.is-obscured) .nocturneHudButton { pointer-events: auto; }
+
+button.nocturneHudButton {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	padding: 0.5rem 1.05rem;
+	border: 1px solid var(--nocturne-border-strong);
+	border-radius: 999px;
+	background-color: rgba(20, 22, 26, 0.72);
+	backdrop-filter: blur(18px) saturate(150%);
+	-webkit-backdrop-filter: blur(18px) saturate(150%);
+	box-shadow:
+		inset 0 1px 0 rgba(243, 239, 231, 0.14),
+		0 8px 24px rgba(0, 0, 0, 0.28);
+	color: var(--nocturne-ink);
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	cursor: pointer;
+	--dt-sweep-fill: var(--nocturne-surface-hover);
+}
+
+/* Stable width + blur-masked text swap + 3-bar vinyl equalizer */
+button.nocturneAudioBtn {
+	min-width: 128px;
+	justify-content: center;
+}
+
+.nocturneEq {
+	display: inline-flex;
+	align-items: flex-end;
+	gap: 2px;
+	height: 11px;
+	flex-shrink: 0;
+}
+
+.nocturneEqBar {
+	width: 2px;
+	height: 3px;
+	border-radius: 999px;
+	background-color: var(--nocturne-ink-subtle);
+	transition:
+		background-color 200ms var(--ease-out),
+		height 200ms var(--ease-out);
+}
+
+.nocturneEq.is-playing .nocturneEqBar {
+	background-color: var(--nocturne-accent);
+	animation: eqBreath 900ms ease-in-out infinite;
+}
+
+.nocturneEq.is-playing .nocturneEqBar:nth-child(1) {
+	animation-delay: 0ms;
+}
+
+.nocturneEq.is-playing .nocturneEqBar:nth-child(2) {
+	animation-delay: 180ms;
+}
+
+.nocturneEq.is-playing .nocturneEqBar:nth-child(3) {
+	animation-delay: 360ms;
+}
+
+@keyframes eqBreath {
+	0%, 100% {
+		height: 3px;
+	}
+	50% {
+		height: 11px;
 	}
 }
 
-@container journey-entry (min-width: 32rem) {
-	.journeyIntro .credits {
-		display: grid;
+.nocturneSwapSlot {
+	position: relative;
+	display: inline-grid;
+	place-items: center start;
+}
+
+.nocturneSwapItem {
+	grid-area: 1 / 1;
+	white-space: nowrap;
+	transition:
+		opacity 150ms ease-in-out,
+		transform 150ms ease-in-out,
+		filter 150ms ease-in-out;
+}
+
+.nocturneSwapItem.is-current {
+	opacity: 1;
+	transform: translateY(0);
+	filter: blur(0px);
+}
+
+.nocturneSwapItem.is-exit-up {
+	opacity: 0;
+	transform: translateY(-4px);
+	filter: blur(2px);
+	pointer-events: none;
+}
+
+.nocturneSwapItem.is-exit-down {
+	opacity: 0;
+	transform: translateY(4px);
+	filter: blur(2px);
+	pointer-events: none;
+}
+
+.nocturneHudRail {
+	pointer-events: none;
+	align-self: center;
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0.35rem 0.75rem;
+	border-radius: 999px;
+	background-color: rgba(20, 22, 26, 0.72);
+	backdrop-filter: blur(18px) saturate(150%);
+	-webkit-backdrop-filter: blur(18px) saturate(150%);
+	border: 1px solid rgba(243, 239, 231, 0.14);
+	box-shadow:
+		inset 0 1px 0 rgba(243, 239, 231, 0.14),
+		0 8px 24px rgba(0, 0, 0, 0.28);
+	user-select: none;
+	cursor: default;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	button.nocturneHudButton,
+	.nocturneHudRail {
+		background-color: rgba(20, 22, 26, 0.96);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+/* Descending hairline scroll cue (shown once after unlock) */
+.nocturneScrollCue {
+	position: fixed;
+	left: 50%;
+	bottom: 5.5rem;
+	transform: translateX(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	pointer-events: none;
+	opacity: 1;
+	visibility: visible;
+	transition:
+		opacity 200ms var(--ease-editorial),
+		visibility 200ms var(--ease-editorial);
+}
+
+.nocturneScrollCue.is-hidden {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.nocturneScrollLabel {
+	font-family: var(--font-sans);
+	font-size: var(--text-xs);
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--nocturne-ink-muted);
+}
+
+.nocturneScrollTrack {
+	position: relative;
+	width: 1px;
+	height: 36px;
+	background-color: rgba(243, 239, 231, 0.2);
+	overflow: hidden;
+}
+
+.nocturneScrollRunner {
+	position: absolute;
+	inset: 0 0 auto;
+	height: 40%;
+	background-color: var(--nocturne-ink);
+	animation: scrollHairline 1.5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+.nocturneScrollCue.is-hidden .nocturneScrollRunner {
+	animation-play-state: paused;
+}
+
+@keyframes scrollHairline {
+	from { transform: translateY(-100%); }
+	85%, to { transform: translateY(250%); }
+}
+
+@media (min-width: 900px) {
+	.nocturneFooter {
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		gap: 1.5rem;
 	}
-	.journeyIntro .journeyStartButton {
-		grid-column: 2;
+
+	.nocturneChapters {
+		display: flex;
+		justify-self: start;
 	}
-	.journeyIntro .socials {
-		grid-column: 3;
+
+	.nocturneCtaWrap {
+		justify-self: center;
+	}
+
+	.nocturneSocials {
 		justify-self: end;
 	}
-	.journeyIntro .tutorial {
-		display: block;
+}
+
+@media (max-width: 600px) {
+	.nocturneLocation {
+		display: none;
+	}
+
+	.nocturneHudRail .nocturneChapterItem {
+		padding: 0.3rem 0.35rem;
+		font-size: var(--text-xs);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nocturneHud,
+	.nocturneWelcome,
+	.nocturnePrimaryCta,
+	.nocturneScrollCue,
+	.nocturneChapterNum,
+	.nocturneChapterLabel,
+	.nocturneSwapItem {
+		transition: none;
+	}
+
+	.nocturneWelcome--intro .nocturneIdentity,
+	.nocturneWelcome--intro .nocturneStatusGroup,
+	.nocturneWelcome--intro .nocturneFooter,
+	.nocturneHud,
+	.nocturneEq.is-playing .nocturneEqBar {
+		animation: none;
+	}
+
+	.nocturneEq.is-playing .nocturneEqBar:nth-child(1) {
+		height: 6px;
+	}
+	.nocturneEq.is-playing .nocturneEqBar:nth-child(2) {
+		height: 10px;
+	}
+	.nocturneEq.is-playing .nocturneEqBar:nth-child(3) {
+		height: 5px;
+	}
+
+	.nocturneScrollRunner {
+		display: none;
+		animation: none;
 	}
 }

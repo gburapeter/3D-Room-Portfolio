@@ -9,15 +9,15 @@
 
 > * Portfolio room created in React Three Fiber (Three.js)
 > * 3D Modeling: Blender
-> * Theatre.js + GSAP for animations
+> * Theatre.js for the studio tour
 
 
-### 🚀 [Demo](https://www.gburapeter.info)
+### 🚀 [Demo](https://www.gburapeter.art/)
 
 
 ## Author
 
-👤 **Ghiurutan-Bura Péter**
+👤 **Peter Ghiurutan-Bura**
 
 * Github: [@gburapeter](https://github.com/gburapeter)
 

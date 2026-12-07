@@ -1,27 +1,151 @@
-@import url("https://fonts.googleapis.com/css2?family=Habibi&family=Prompt&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+	color-scheme: dark;
+	--nocturne-ground: #14161a;
+	--nocturne-surface: #181b21;
+	--nocturne-surface-elevated: #1e222a;
+	--nocturne-surface-hover: #262c38;
+	--nocturne-ink: #f3efe7;
+	--nocturne-ink-muted: #b8b3a8;
+	--nocturne-ink-subtle: #9a968e;
+	--nocturne-accent: #d49a5c;
+	--nocturne-accent-fill: #c98a4b;
+	--nocturne-border: rgba(243, 239, 231, 0.11);
+	--nocturne-border-strong: rgba(243, 239, 231, 0.24);
+	--folio-paper: #f3efe7;
+	--folio-ink: #14161a;
+	--folio-ink-body: #3c3f46;
+	--folio-ink-muted: #6a6760;
+	--folio-accent: #905b29;
+	--folio-border: rgba(20, 22, 26, 0.11);
+	--folio-border-strong: rgba(20, 22, 26, 0.26);
+	--folio-hover: #e7e1d6;
+	--font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+	--font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
 html,
 body,
 #root {
-	--portfolio-surface: rgb(213, 204, 220);
 	width: 100dvw;
 	height: 100dvh;
 	min-height: 100dvh;
+	margin: 0;
+	padding: 0;
 	overflow: hidden;
-	/* background-image: url(/static/asd1.jpg);
-	background-repeat: no-repeat;
-	background-attachment: fixed;
-	background-size: cover; */
-	background-color: var(--portfolio-surface);
-	color: #ffffff;
-	font-family: "Habibi", serif !important;
-	font-family: "Prompt", sans-serif !important;
+	background-color: var(--nocturne-ground);
+	color: var(--nocturne-ink);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 #root {
 	position: relative;
 	isolation: isolate;
+}
+
+::selection {
+	background-color: var(--nocturne-accent-fill);
+	color: var(--nocturne-ground);
+}
+
+a,
+button {
+	touch-action: manipulation;
+	text-underline-offset: 4px;
+}
+
+:focus-visible {
+	outline: 2px solid var(--nocturne-ink);
+	outline-offset: 3px;
+}
+
+/* Custom subtle scrollbars matching Nocturne slate */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--nocturne-ground);
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(243, 239, 231, 0.18);
+	border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(243, 239, 231, 0.32);
+}
+
+.dt-sweep-btn {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.dt-sweep-btn:active {
+	transform: scale(0.98);
+}
+
+.dt-sweep-btn::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--dt-sweep-fill, var(--nocturne-surface-hover));
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 150ms var(--ease-editorial);
+	z-index: -1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.dt-sweep-btn:hover::before {
+		transform: scaleX(1);
+	}
+}
+
+.studioStageWrap { position: absolute; inset: 0; }
+
+main[data-phase="returning"] { animation: studioDipOut 80ms ease-out both; }
+main[data-phase="revealing"] { animation: studioDipIn 105ms var(--ease-out) both; }
+
+@keyframes studioDipOut { to { opacity: 0; } }
+@keyframes studioDipIn { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+	/* Complete an in-flight exit if the preference changes mid-transition. */
+	main[data-phase="returning"], main[data-phase="revealing"] { animation-duration: 1ms; }
+	.dt-sweep-btn,
+	.dt-sweep-btn::before,
+	.studioStageWrap {
+		transition: none !important;
+	}
+}
+
+@media (forced-colors: active) {
+	.dt-sweep-btn {
+		border-color: ButtonText;
+	}
+	:focus-visible {
+		outline-color: Highlight;
+	}
 }

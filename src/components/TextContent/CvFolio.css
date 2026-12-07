@@ -1,0 +1,340 @@
+.journeyScroll {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	overflow-y: auto;
+	overflow-x: hidden;
+	overscroll-behavior-y: contain;
+}
+/* The native scroller receives input over the loading and departing welcome UI. */
+.journeyScroll[aria-busy="true"] { z-index: 11; }
+.journeyScroll[aria-busy="true"] .journeyPaperViewport { visibility: hidden; }
+.journeyScroll:focus { outline: none; }
+.journeyScroll:focus-visible { outline: 2px solid var(--nocturne-accent); outline-offset: -2px; }
+.journeyPaperViewport { position: sticky; top: 0; height: 100%; overflow: clip; }
+.journeyDistance { pointer-events: none; }
+.cvFolioSheet {
+	position: relative;
+	width: 100%;
+	min-height: 100%;
+	overflow: clip;
+	margin: 0;
+	background: var(--folio-paper);
+	color: var(--folio-ink);
+}
+.journeyPaperViewport > .cvFolioSheet {
+	width: 40vw;
+	will-change: transform;
+	border-top-right-radius: 700px;
+}
+/* Keep the first lines of type inside the bookmark’s curved edge. */
+.journeyPaperViewport .cvFolioGrid {
+	padding-block-start: min(26vw, 20rem);
+}
+@media (max-width: 42rem) {
+	.journeyPaperViewport > .cvFolioSheet { width: min(25rem, 86%); }
+	.journeyPaperViewport .cvFolioGrid { padding-block-start: min(54vw, 14rem); }
+}
+.cvFolioGrid, .cvFolioBottomBar {
+	max-width: 76rem;
+	margin-inline: auto;
+}
+.cvFolioBottomBar { padding: 0 clamp(1.25rem, 3vw, 2rem) max(2rem, env(safe-area-inset-bottom)); }
+.cvFolioSheet :focus-visible { outline: 2px solid var(--folio-ink); outline-offset: 3px; }
+.cvFolioClose {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	padding: 0.5rem 1.15rem;
+	border: 1px solid var(--folio-border-strong);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--folio-ink);
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	cursor: pointer;
+	flex-shrink: 0;
+	--dt-sweep-fill: var(--folio-hover);
+}
+
+.cvFolioGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.55rem;
+	padding: 1.15rem clamp(1.25rem, 3vw, 2rem) 3rem;
+}
+
+.cvFolioTitle {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: clamp(2.25rem, 4vw, 3.15rem);
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+	color: var(--folio-ink);
+	margin: 0 0 0.85rem;
+}
+
+.cvFolioTitle:focus,
+.cvFolioTitle:focus-visible {
+	outline: none;
+}
+
+.cvFolioBio {
+	font-size: var(--text-base);
+	line-height: 1.65;
+	color: var(--folio-ink-body);
+	max-width: 48ch;
+	margin: 0 0 1.35rem;
+}
+
+.cvFolioActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	margin-bottom: 0;
+}
+
+.cvPdfButton {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 44px;
+	padding: 0.65rem 1.3rem;
+	border-radius: 999px;
+	border: 1px solid var(--folio-ink);
+	background-color: var(--folio-ink);
+	color: var(--folio-paper);
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 600;
+	letter-spacing: 0;
+	text-decoration: none;
+	--dt-sweep-fill: #262c38;
+}
+
+.cvSecondaryLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 44px;
+	padding: 0.25rem 0.15rem;
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--folio-ink-body);
+	text-decoration: underline;
+	text-decoration-color: rgba(20, 22, 26, 0.3);
+	transition: color 200ms var(--ease-out);
+}
+
+.cvSecondaryLink:hover {
+	color: var(--folio-ink);
+	text-decoration-color: var(--folio-ink);
+}
+
+.cvSocialRow {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.cvSocialIconLink {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	color: var(--folio-ink-muted);
+	border-radius: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.cvSocialIconLink:hover {
+		color: var(--folio-ink);
+	}
+}
+
+.cvColophonLine {
+	margin: 0;
+	font-family: var(--font-sans);
+	font-size: var(--text-xs);
+	line-height: 1.6;
+	color: var(--folio-ink-muted);
+	max-width: 46ch;
+}
+
+.cvFolioMain {
+	display: flex;
+	flex-direction: column;
+	gap: 2.5rem;
+	min-width: 0;
+}
+
+.cvSectionHeading {
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 600;
+	letter-spacing: 0;
+	color: var(--folio-ink-muted);
+	margin: 0 0 1.15rem;
+	padding-bottom: 0.6rem;
+	border-bottom: 1px solid var(--folio-border);
+}
+
+.cvList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1.65rem;
+}
+
+.cvItem {
+	padding: 0;
+}
+
+.cvItemHeader {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.35rem 1.25rem;
+	margin-bottom: 0.45rem;
+}
+
+.cvItemTitle {
+	font-size: var(--text-lg);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--folio-ink);
+	margin: 0;
+}
+
+.cvItemRole {
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--folio-accent);
+	margin-top: 0.15rem;
+}
+
+.cvItemDate {
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+	color: var(--folio-ink-muted);
+	flex-shrink: 0;
+}
+
+.cvItemBody {
+	font-size: var(--text-base);
+	line-height: 1.65;
+	color: var(--folio-ink-body);
+	max-width: 58ch;
+	margin: 0;
+}
+
+.cvStackGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.15rem;
+	margin: 0;
+}
+
+.cvStackLabel {
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--folio-ink-muted);
+	margin-bottom: 0.2rem;
+}
+
+.cvStackValue {
+	margin: 0;
+	font-size: var(--text-base);
+	line-height: 1.6;
+	color: var(--folio-ink);
+	max-width: 58ch;
+}
+
+.cvProjectLinks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem 1.25rem;
+	margin-top: 0.7rem;
+}
+
+.cvProjectLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 44px;
+	padding: 0.2rem 0.1rem;
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--folio-ink);
+	text-decoration: underline;
+	text-decoration-color: rgba(20, 22, 26, 0.3);
+	transition:
+		color 200ms var(--ease-out),
+		text-decoration-color 200ms var(--ease-out);
+}
+
+.cvProjectLink:hover {
+	color: var(--folio-accent);
+	text-decoration-color: var(--folio-accent);
+}
+
+.cvContactFooter {
+	margin-top: 0.5rem;
+	padding-top: 1.75rem;
+	border-top: 1px solid var(--folio-border);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.15rem;
+}
+
+.cvContactRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.15rem;
+}
+
+.cvContactEmail {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 44px;
+	padding: 0.7rem 1.45rem;
+	border: 1px solid var(--folio-border-strong);
+	border-radius: 999px;
+	color: var(--folio-ink);
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	font-weight: 500;
+	letter-spacing: 0;
+	text-decoration: none;
+	--dt-sweep-fill: var(--folio-hover);
+}
+
+
+@media (min-width: 54rem) {
+	.is-fallback .cvFolioGrid {
+		grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+		column-gap: clamp(3rem, 7vw, 6rem);
+	}
+}
