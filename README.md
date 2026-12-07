@@ -1,30 +1,24 @@
+# Peter Ghiurutan-Bura’s studio
 
-<h1 align="center">Welcome to my portfolio project 👋</h1>
-<p>
-  <img alt="Version" src="https://img.shields.io/badge/version-v1.0-blue.svg?cacheSeconds=2592000" />
-  <a href="#" target="_blank">
-    <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" />
-  </a>
-</p>
+My portfolio is a 3D room built in Blender. Enter the studio and scroll past the record player, desk and chessboard. My CV and selected projects appear at the end of the tour.
 
-> * Portfolio room created in React Three Fiber (Three.js)
-> * 3D Modeling: Blender
-> * Theatre.js for the studio tour
+[Visit the studio](https://www.gburapeter.art/)
 
+![The studio welcome screen, with a record player, desk and chessboard in a cutaway room.](docs/studio.webp)
 
-### 🚀 [Demo](https://www.gburapeter.art/)
+## Run locally
 
+Use Node.js 24 and Yarn Classic (1.x). Run these commands from the repository root.
 
-## Author
+```sh
+yarn install --frozen-lockfile
+yarn dev
+```
 
-👤 **Peter Ghiurutan-Bura**
+Open the local URL printed by Vite. To try the production build, run `yarn build` followed by `yarn preview`.
 
-* Github: [@gburapeter](https://github.com/gburapeter)
+## How the tour works
 
-## 🤝 Contributing
-
-Contributions, issues and feature requests are welcome!<br />Feel free to check [issues page](https://github.com/gburapeter/room-portfolio-gbp-v2/issues). 
-
-## Show your support
-
-Give a ⭐️ if this project helped you!
+- [StudioStage](src/components/StudioStage.jsx) shows a still image while the React Three Fiber scene loads. If WebGL fails, the welcome screen offers a direct route to the CV.
+- [Experience](src/components/Experience.jsx) sets the Theatre.js playhead from the scroll position. That same playhead drives the camera and the rising CV bookmark.
+- [FolioContents](src/components/TextContent/FolioContents.jsx) holds the work history, projects and paper links. The CV is HTML, so you can select its text and follow its links with the keyboard.

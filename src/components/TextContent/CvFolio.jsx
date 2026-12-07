@@ -98,11 +98,11 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 			}
 			const start = scrollForPaperTop(Math.max(0, top), height);
 			const started = performance.now();
-			function slide(now) {
+			const slide = (now) => {
 				const t = clamp((now - started) / 300);
 				seek(end + (start - end) * (1 - t) ** 3);
 				if (t < 1) closeFrame.current = requestAnimationFrame(slide);
-			}
+			};
 			closeFrame.current = requestAnimationFrame(slide);
 		} else {
 			seek(end);

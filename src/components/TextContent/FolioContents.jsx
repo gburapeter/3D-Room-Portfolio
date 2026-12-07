@@ -61,13 +61,11 @@ const PROJECTS = [
 			{
 				label: "Read paper (PDF)",
 				href: "/tutored_research.pdf",
-				type: "external",
 				ariaLabel: "Read paper (PDF), Monero privacy cryptography (opens in a new tab)",
 			},
 			{
 				label: "GitHub",
 				href: "https://github.com/gburapeter/LinkableRingSignatures/blob/master/PythonApplication2/LinkableRingSignature.py",
-				type: "external",
 				ariaLabel: "GitHub source for Monero privacy cryptography (opens in a new tab)",
 			},
 		],
@@ -81,13 +79,11 @@ const PROJECTS = [
 			{
 				label: "Read thesis (PDF)",
 				href: "/thesisgbp.pdf",
-				type: "external",
 				ariaLabel: "Read thesis (PDF), Server-driven webshop (opens in a new tab)",
 			},
 			{
 				label: "GitHub",
 				href: "https://github.com/gburapeter/WebshopThesisGBP",
-				type: "external",
 				ariaLabel: "GitHub repository for Server-driven webshop (opens in a new tab)",
 			},
 		],
@@ -101,13 +97,11 @@ const PROJECTS = [
 			{
 				label: "Read study (PDF)",
 				href: "/pwa.pdf",
-				type: "external",
 				ariaLabel: "Read study (PDF), Progressive Web Applications (opens in a new tab)",
 			},
 			{
 				label: "GitHub",
 				href: "https://github.com/gburapeter/react-pwa",
-				type: "external",
 				ariaLabel: "GitHub repository for Progressive Web Applications (opens in a new tab)",
 			},
 		],
@@ -120,7 +114,6 @@ const PROJECTS = [
 			{
 				label: "Live demo",
 				href: "https://apple-rework.vercel.app/",
-				type: "external",
 				ariaLabel: "Open Apple Rework live demo (opens in a new tab)",
 			},
 		],
@@ -130,8 +123,7 @@ const PROJECTS = [
 		links: [
 			{
 				label: "GitHub",
-				href: "https://github.com/gburapeter/3D-Room-Portfolio/tree/framermotion",
-				type: "external",
+				href: "https://github.com/gburapeter/3D-Room-Portfolio",
 				ariaLabel: "GitHub repository for this 3D studio portfolio (opens in a new tab)",
 			},
 		],
@@ -161,174 +153,172 @@ function CvSection({ headingId, title, children }) {
 }
 
 export default function FolioContents() {
- return (
-<div className="cvFolioGrid">
-					{/* Intro Header Block */}
-					<aside className="cvFolioSidebar">
-						<div className="cvFolioSidebarInner">
-							<div>
-								<h2
-									id="cv-folio-heading"
-									tabIndex={-1}
-									className="cvFolioTitle"
-								>
-									Full-stack developer
-								</h2>
-								<p className="cvFolioBio">
-									I’ve spent six years building web apps, APIs and 3D configurators.
-								</p>
+	return (
+		<div className="cvFolioGrid">
+			<aside className="cvFolioSidebar">
+				<div className="cvFolioSidebarInner">
+					<div>
+						<h2
+							id="cv-folio-heading"
+							tabIndex={-1}
+							className="cvFolioTitle"
+						>
+							Full-stack developer
+						</h2>
+						<p className="cvFolioBio">
+							I’ve spent six years building web apps, APIs and 3D configurators.
+						</p>
 
-								<div className="cvFolioActions">
-									<a
-										href="/Peter-Ghiurutan-Bura-CV.pdf"
-										download="Peter-Ghiurutan-Bura-CV.pdf"
-										className="cvPdfButton dt-sweep-btn"
-									>
-										<span>Download CV (PDF)</span>
-										<DownloadGlyphIcon size={15} />
-									</a>
-									<a
-										href="/Peter-Ghiurutan-Bura-CV.pdf"
-										target="_blank"
-										rel="noopener noreferrer"
-										className="cvSecondaryLink"
-									>
-										<span>Preview PDF</span>
-										<ArrowUpRightIcon size={10} />
-									</a>
-								</div>
-							</div>
+						<div className="cvFolioActions">
+							<a
+								href="/Peter-Ghiurutan-Bura-CV.pdf"
+								download="Peter-Ghiurutan-Bura-CV.pdf"
+								className="cvPdfButton dt-sweep-btn"
+							>
+								<span>Download CV (PDF)</span>
+								<DownloadGlyphIcon size={15} />
+							</a>
+							<a
+								href="/Peter-Ghiurutan-Bura-CV.pdf"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="cvSecondaryLink"
+							>
+								<span>Preview PDF</span>
+								<ArrowUpRightIcon size={10} />
+							</a>
 						</div>
-					</aside>
-
-					{/* Right Main Content Column */}
-					<div className="cvFolioMain">
-						<CvSection headingId="cv-exp-heading" title="Experience">
-							<ul className="cvList">
-								{EXPERIENCE.map((item) => (
-									<li key={item.company} className="cvItem">
-										<div className="cvItemHeader">
-											<div>
-												<h4 className="cvItemTitle">{item.company}</h4>
-												<div className="cvItemRole">{item.role}</div>
-											</div>
-											<span className="cvItemDate">{item.dates}</span>
-										</div>
-										<p className="cvItemBody">{item.summary}</p>
-									</li>
-								))}
-							</ul>
-						</CvSection>
-
-						<CvSection headingId="cv-edu-heading" title="Education">
-							<ul className="cvList">
-								{EDUCATION.map((item) => (
-									<li key={item.institution} className="cvItem">
-										<div className="cvItemHeader">
-											<div>
-												<h4 className="cvItemTitle">{item.institution}</h4>
-												<div className="cvItemRole">{item.degree}</div>
-											</div>
-											<span className="cvItemDate">{item.dates}</span>
-										</div>
-									</li>
-								))}
-							</ul>
-						</CvSection>
-
-						<CvSection headingId="cv-stack-heading" title="Tools and interests">
-							<dl className="cvStackGrid">
-								<div>
-									<dt className="cvStackLabel">Frontend &amp; 3D</dt>
-									<dd className="cvStackValue">
-										React, React Query, Remix, Next.js, Three.js, React Three
-										Fiber, Tailwind CSS, Framer Motion, TanStack,
-										Vue.js
-									</dd>
-								</div>
-								<div>
-									<dt className="cvStackLabel">Backend</dt>
-									<dd className="cvStackValue">
-										PHP 8, Laravel, Symfony, Python, Django, Go, Java
-									</dd>
-								</div>
-								<div>
-									<dt className="cvStackLabel">Outside work</dt>
-									<dd className="cvStackValue">Tennis, gaming and hiking</dd>
-								</div>
-							</dl>
-						</CvSection>
-
-						<CvSection headingId="cv-proj-heading" title="Selected projects">
-							<ul className="cvList">
-								{PROJECTS.map((project) => (
-									<li key={project.title} className="cvItem">
-										<div className="cvItemHeader">
-											<div>
-												<h4 className="cvItemTitle">{project.title}</h4>
-												{project.category && <div className="cvItemRole">{project.category}</div>}
-											</div>
-										</div>
-										{project.summary && <p className="cvItemBody">{project.summary}</p>}
-										<div className="cvProjectLinks">
-											{project.links.map((link) => (
-												<a
-													key={link.href}
-													href={link.href}
-													target="_blank"
-													rel="noopener noreferrer"
-													aria-label={link.ariaLabel}
-													className="cvProjectLink"
-												>
-													<span>{link.label}</span>
-													<ArrowUpRightIcon size={10} />
-												</a>
-											))}
-										</div>
-									</li>
-								))}
-							</ul>
-						</CvSection>
-
-						<footer className="cvContactFooter">
-							<div className="cvContactRow">
-								<a
-									href="mailto:gburapeti@gmail.com"
-									className="cvContactEmail dt-sweep-btn"
-								>
-									<span>gburapeti@gmail.com</span>
-								</a>
-
-								<nav className="cvSocialRow" aria-label="Direct links">
-									<a
-										href="https://github.com/gburapeter"
-										target="_blank"
-										rel="noopener noreferrer"
-										aria-label="GitHub profile (opens in a new tab)"
-										className="cvSocialIconLink"
-									>
-										<GitHubSquareIcon size={20} />
-									</a>
-									<a
-										href="https://www.linkedin.com/in/p%C3%A9ter-ghiurutan-bura-2765a41a2/"
-										target="_blank"
-										rel="noopener noreferrer"
-										aria-label="LinkedIn profile (opens in a new tab)"
-										className="cvSocialIconLink"
-									>
-										<LinkedInSquareIcon size={20} />
-									</a>
-									<a
-										href="mailto:gburapeti@gmail.com"
-										aria-label="Email gburapeti@gmail.com"
-										className="cvSocialIconLink"
-									>
-										<EmailSquareIcon size={20} />
-									</a>
-								</nav>
-							</div>
-						</footer>
 					</div>
 				</div>
- );
+			</aside>
+
+			<div className="cvFolioMain">
+				<CvSection headingId="cv-exp-heading" title="Experience">
+					<ul className="cvList">
+						{EXPERIENCE.map((item) => (
+							<li key={item.company} className="cvItem">
+								<div className="cvItemHeader">
+									<div>
+										<h4 className="cvItemTitle">{item.company}</h4>
+										<div className="cvItemRole">{item.role}</div>
+									</div>
+									<span className="cvItemDate">{item.dates}</span>
+								</div>
+								<p className="cvItemBody">{item.summary}</p>
+							</li>
+						))}
+					</ul>
+				</CvSection>
+
+				<CvSection headingId="cv-edu-heading" title="Education">
+					<ul className="cvList">
+						{EDUCATION.map((item) => (
+							<li key={item.institution} className="cvItem">
+								<div className="cvItemHeader">
+									<div>
+										<h4 className="cvItemTitle">{item.institution}</h4>
+										<div className="cvItemRole">{item.degree}</div>
+									</div>
+									<span className="cvItemDate">{item.dates}</span>
+								</div>
+							</li>
+						))}
+					</ul>
+				</CvSection>
+
+				<CvSection headingId="cv-stack-heading" title="Tools and interests">
+					<dl className="cvStackGrid">
+						<div>
+							<dt className="cvStackLabel">Frontend &amp; 3D</dt>
+							<dd className="cvStackValue">
+								React, React Query, Remix, Next.js, Three.js, React Three
+								Fiber, Tailwind CSS, Framer Motion, TanStack,
+								Vue.js
+							</dd>
+						</div>
+						<div>
+							<dt className="cvStackLabel">Backend</dt>
+							<dd className="cvStackValue">
+								PHP 8, Laravel, Symfony, Python, Django, Go, Java
+							</dd>
+						</div>
+						<div>
+							<dt className="cvStackLabel">Outside work</dt>
+							<dd className="cvStackValue">Tennis, gaming and hiking</dd>
+						</div>
+					</dl>
+				</CvSection>
+
+				<CvSection headingId="cv-proj-heading" title="Selected projects">
+					<ul className="cvList">
+						{PROJECTS.map((project) => (
+							<li key={project.title} className="cvItem">
+								<div className="cvItemHeader">
+									<div>
+										<h4 className="cvItemTitle">{project.title}</h4>
+										{project.category && <div className="cvItemRole">{project.category}</div>}
+									</div>
+								</div>
+								{project.summary && <p className="cvItemBody">{project.summary}</p>}
+								<div className="cvProjectLinks">
+									{project.links.map((link) => (
+										<a
+											key={link.href}
+											href={link.href}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={link.ariaLabel}
+											className="cvProjectLink"
+										>
+											<span>{link.label}</span>
+											<ArrowUpRightIcon size={10} />
+										</a>
+									))}
+								</div>
+							</li>
+						))}
+					</ul>
+				</CvSection>
+
+				<footer className="cvContactFooter">
+					<div className="cvContactRow">
+						<a
+							href="mailto:gburapeti@gmail.com"
+							className="cvContactEmail dt-sweep-btn"
+						>
+							<span>gburapeti@gmail.com</span>
+						</a>
+
+						<nav className="cvSocialRow" aria-label="Direct links">
+							<a
+								href="https://github.com/gburapeter"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="GitHub profile (opens in a new tab)"
+								className="cvSocialIconLink"
+							>
+								<GitHubSquareIcon size={20} />
+							</a>
+							<a
+								href="https://www.linkedin.com/in/p%C3%A9ter-ghiurutan-bura-2765a41a2/"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="LinkedIn profile (opens in a new tab)"
+								className="cvSocialIconLink"
+							>
+								<LinkedInSquareIcon size={20} />
+							</a>
+							<a
+								href="mailto:gburapeti@gmail.com"
+								aria-label="Email gburapeti@gmail.com"
+								className="cvSocialIconLink"
+							>
+								<EmailSquareIcon size={20} />
+							</a>
+						</nav>
+					</div>
+				</footer>
+			</div>
+		</div>
+	);
 }
