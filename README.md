@@ -1,6 +1,6 @@
 # Studio
 
-Enter the studio built by me and scroll past the record player, desk and chessboard.
+Enter the studio built in Blender and scroll past the record player, desk and chessboard.
 
 [Visit the studio](https://www.gburapeter.art/)
 
