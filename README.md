@@ -8,14 +8,14 @@ Enter the studio built in Blender and scroll past the record player, desk and ch
 
 ## Run locally
 
-Use Node.js 24 and Bun 1.4.5. From the repository root, run:
+From the repository root, use Node.js 24 to install dependencies and start Vite. These commands run Bun 1.4.5 even if you have another version installed.
 
-```sh
-bun ci
-bun run dev
+```bash
+npx --yes bun@1.4.5 ci
+npx --yes bun@1.4.5 run dev
 ```
 
-Open the local URL printed by Vite. Run `bun run lint` to check the source. To preview a production build, run `bun run build` followed by `bun run preview`.
+Open the local URL Vite prints. To check the code or preview a production build, replace `dev` with `lint`, `build`, or `preview`. Run `build` before `preview`.
 
 ## How the tour works
 
