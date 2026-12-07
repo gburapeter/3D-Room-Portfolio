@@ -92,7 +92,7 @@ const PROJECTS = [
 		title: "Straight Outta Los Santos",
 		category: "Research paper, University of Gothenburg",
 		summary:
-			"Ezeilo Victor and I studied how Grand Theft Auto: San Andreas portrays 1990s Los Angeles through its radio stations, police wanted levels and gang territories.",
+			"How does Grand Theft Auto: San Andreas portray 1990s Los Angeles? Ezeilo Victor and I looked at what players hear on the radio, how police respond as wanted levels rise and which gangs control each neighborhood.",
 		links: [
 			{
 				label: "Read paper (PDF)",
