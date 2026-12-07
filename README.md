@@ -1,6 +1,6 @@
-# Peter Ghiurutan-Bura’s studio
+# Studio
 
-My portfolio is a 3D room built in Blender. Enter the studio and scroll past the record player, desk and chessboard. My CV and selected projects appear at the end of the tour.
+Enter the studio built by me and scroll past the record player, desk and chessboard.
 
 [Visit the studio](https://www.gburapeter.art/)
 
