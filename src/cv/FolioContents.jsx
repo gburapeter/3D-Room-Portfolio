@@ -12,28 +12,28 @@ const EXPERIENCE = [
 		company: "GewoonGers, The Netherlands",
 		role: "Full-Stack Developer",
 		summary:
-			"I lead frontend development for the 3D door configurator and webshop. I built 40+ reusable door models and new layouts, and cut average file size and memory use by over 80%. I build accessible product pages, checkout and payment flows from Figma designs and extend the APIs in Go. I tested separate AI agents for planning, coding and review. They shared reusable skills and automated checks.",
+			"I lead frontend development for the 3D door configurator and webshop. I also build the systems behind checkout, payments, and order management. If no appointment is available, customers can place their order and book a time later.",
 	},
 	{
 		dates: "2022–2023",
 		company: "Meras ApS, Denmark",
 		role: "Freelance full-stack developer",
 		summary:
-			"Built database models, role-based access control, dashboards and interactive charts for a Danish media group. Turned the designs into responsive pages and tested the Livewire components and PHP backend with Pest.",
+			"I built a Laravel sales workflow and reporting dashboards for a Danish media group. Managers, salespeople, and users each saw the figures relevant to their role.",
 	},
 	{
 		dates: "2021–2022",
 		company: "Riptos ApS, Denmark",
 		role: "Full-Stack Developer",
 		summary:
-			"Developed a REST API, role-based authorization and queues for a mobile ticketing app. Built interfaces from Figma with Laravel, Livewire, Alpine.js, Tailwind CSS and MariaDB.",
+			"I built the Laravel API and admin panel for a mobile ticketing app. Queues handled concurrent requests as customers bought tickets and attendees checked in.",
 	},
 	{
 		dates: "09/2020–11/2020",
 		company: "Deloitte, Hungary",
 		role: "Salesforce Developer Intern",
 		summary:
-			"Trained in Salesforce development using Apex, JavaScript, Lightning and Aura components.",
+			"I completed Salesforce development training in Apex, JavaScript, and Lightning components.",
 	},
 ];
 
@@ -156,10 +156,10 @@ export default function FolioContents() {
 		<div className="cvFolioGrid">
 			<header>
 				<h2 id="cv-folio-heading" className="cvFolioTitle">
-					Full-stack developer
+					Full-stack engineer
 				</h2>
 				<p className="cvFolioBio">
-					I’ve spent six years building web apps, APIs and 3D configurators.
+					I build 3D tools for choosing and configuring doors, and the software customers use to order them.
 				</p>
 
 				<div className="cvFolioActions">
