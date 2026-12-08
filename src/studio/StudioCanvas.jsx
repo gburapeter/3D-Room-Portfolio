@@ -21,7 +21,7 @@ export default function StudioCanvas({
 	onStopChange,
 	onNativeJourneyPosition,
 }) {
-	const renderOnDemand = reading
+	const renderOnDemand = (reading && introPhase === "exploring")
 		|| (introPhase === "ready" && roomReady)
 		|| (introPhase === "exploring" && reducedMotion);
 

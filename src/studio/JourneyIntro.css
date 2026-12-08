@@ -544,9 +544,25 @@ button.nocturneAudioBtn {
 }
 
 @media (max-width: 600px) {
+	.nocturneHudRail {
+		flex-wrap: nowrap;
+		gap: 0.15rem;
+		padding: 0.25rem 0.4rem;
+		max-width: 100%;
+	}
+
+	.nocturneHudRail .nocturneChapterNum {
+		display: none;
+	}
+
 	.nocturneHudRail button.nocturneChapterBtn {
-		padding: 0.3rem 0.35rem;
+		padding: 0.3rem 0.55rem;
 		font-size: var(--text-xs);
+	}
+
+	.nocturneHudRail .nocturneChapterItem.is-active button.nocturneChapterBtn {
+		background-color: rgba(212, 154, 92, 0.18);
+		color: var(--nocturne-ink);
 	}
 }
 

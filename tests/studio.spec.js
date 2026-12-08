@@ -66,11 +66,12 @@ test('bookmark preview frames CV above the fold and never overscrolls off screen
     await page.goto('/?preview=bookmark');
     const heading = page.getByRole('heading', { name: 'Full-stack engineer' });
     const download = page.getByRole('link', { name: 'Download CV (PDF)' });
-    await expect(heading).toBeInViewport({ timeout: 25_000 });
-    await expect(download).toBeInViewport();
-
     const region = page.getByRole('region', { name: 'Interactive 3D studio journey' });
+    await expect(region).not.toHaveAttribute('aria-busy', 'true', { timeout: 10_000 });
     await expect(region).not.toHaveAttribute('data-focus-ring', 'true');
+    await expect(heading).toBeVisible();
+    await expect(heading).toBeInViewport();
+    await expect(download).toBeInViewport();
 
     // Scroll to the very bottom of the journey container and verify the CV sheet stays anchored.
     await region.evaluate((el) => {
