@@ -12,7 +12,7 @@ const EXPERIENCE = [
 		company: "GewoonGers, The Netherlands",
 		role: "Full-Stack Developer",
 		summary:
-			"I lead frontend development for the 3D door configurator and webshop. I also build the systems behind checkout, payments, and order management. If no appointment is available, customers can place their order and book a time later.",
+			"I lead frontend development for the 3D door configurator and webshop. I designed and piloted an AI workflow with separate agents for planning, coding, and review, using shared skills and automated checks. I also build the systems behind checkout, payments, and order management. If no appointment is available, customers can place their order and book a time later.",
 	},
 	{
 		dates: "2022–2023",
@@ -159,7 +159,7 @@ export default function FolioContents() {
 					Full-stack engineer
 				</h2>
 				<p className="cvFolioBio">
-					I build 3D tools for choosing and configuring doors, and the software customers use to order them.
+					Full-stack developer with 6 years of experience building web applications, backend systems and interactive 3D configurators.
 				</p>
 
 				<div className="cvFolioActions">
