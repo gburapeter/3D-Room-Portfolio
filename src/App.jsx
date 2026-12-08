@@ -64,8 +64,7 @@ export default function App() {
 	const modelPreloadStartedRef = useRef(false);
 	const roomReadyRef = useRef(false);
 	const journeyRef = useRef({ offset: 0, bookmark: 0, seek: false, renderPaper: null, invalidate: null });
-	const studioButton = useRef(null);
-	const readCvButton = useRef(null);
+	const welcomeActionRef = useRef(null);
 
 	const handleWarmStudio = useCallback(() => {
 		if (modelPreloadStartedRef.current) return;
@@ -90,7 +89,7 @@ export default function App() {
 		if (previewBookmark) setFallbackReading(true);
 		setPreviewBookmark(false);
 		setIntroPhase("ready");
-		requestAnimationFrame(() => readCvButton.current?.focus({ preventScroll: true }));
+		requestAnimationFrame(() => welcomeActionRef.current?.focus({ preventScroll: true }));
 	}, [stop, previewBookmark]);
 
 	useEffect(() => {
@@ -152,10 +151,10 @@ export default function App() {
 		setActiveStop(0);
 		setIntroPhase(nextPhase);
 		requestAnimationFrame(() => {
-			const opener = fallbackReading ? readCvButton : studioButton;
-			opener.current?.focus({ preventScroll: true });
+			welcomeActionRef.current?.focus({ preventScroll: true });
 		});
-	}, [stop, fallbackReading]);
+	}, [stop]);
+
 
 	const returning = introPhase === "returning";
 	const revealing = introPhase === "revealing";
@@ -217,7 +216,6 @@ export default function App() {
 					isObscured={paperPhase !== "studio" || returning}
 					onToggleAudio={handleToggleAudio}
 					onReturnWelcome={exitStudio}
-					onSelectChapter={(chapter) => journeyRef.current.seekToChapter?.(chapter)}
 				/>
 			) : !fallbackReading && (
 				<JourneyWelcome
@@ -228,8 +226,7 @@ export default function App() {
 					onWarmStudio={handleWarmStudio}
 					onOpenCv={() => setFallbackReading(true)}
 					onMeasureChrome={handleMeasureChrome}
-					studioButton={studioButton}
-					readCvButton={readCvButton}
+					welcomeActionRef={welcomeActionRef}
 				/>
 			)}
 

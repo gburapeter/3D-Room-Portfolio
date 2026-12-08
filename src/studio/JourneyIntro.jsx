@@ -47,7 +47,7 @@ function SocialLink({ href, ariaLabel, external, Icon }) {
 	);
 }
 
-function ChapterStatus({ label, className, currentChapter, onSelectChapter }) {
+function ChapterStatus({ label, className, currentChapter }) {
 	const showsProgress = currentChapter !== undefined;
 
 	return (
@@ -55,31 +55,11 @@ function ChapterStatus({ label, className, currentChapter, onSelectChapter }) {
 			{STUDIO_CHAPTERS.map((stop, index) => {
 				const isCurrent = currentChapter === index;
 				const itemClass = isCurrent ? "nocturneChapterItem is-active" : "nocturneChapterItem";
-				const inner = (
-					<>
-						{showsProgress && <span className="nocturneChapterNum">{stop.index}</span>}
-						<span className="nocturneChapterLabel">{stop.label}</span>
-					</>
-				);
-
-				if (onSelectChapter) {
-					return (
-						<li key={stop.id} className={itemClass}>
-							<button
-								type="button"
-								className="nocturneChapterBtn"
-								aria-current={isCurrent ? "step" : undefined}
-								onClick={() => onSelectChapter(stop)}
-							>
-								{inner}
-							</button>
-						</li>
-					);
-				}
 
 				return (
 					<li key={stop.id} className={itemClass} aria-current={isCurrent ? "step" : undefined}>
-						{inner}
+						{showsProgress && <span className="nocturneChapterNum">{stop.index}</span>}
+						<span className="nocturneChapterLabel">{stop.label}</span>
 					</li>
 				);
 			})}
@@ -95,8 +75,7 @@ export function JourneyWelcome({
 	onWarmStudio,
 	onOpenCv,
 	onMeasureChrome,
-	studioButton,
-	readCvButton,
+	welcomeActionRef,
 }) {
 	const headerRef = useRef(null);
 	const footerRef = useRef(null);
@@ -166,7 +145,7 @@ export function JourneyWelcome({
 								below.
 							</p>
 							<button
-								ref={readCvButton}
+								ref={welcomeActionRef}
 								type="button"
 								className="nocturnePrimaryCta dt-sweep-btn"
 								onClick={onOpenCv}
@@ -175,30 +154,20 @@ export function JourneyWelcome({
 							</button>
 						</div>
 					) : (
-						<div className="nocturneCtaGroup">
-							<button
-								ref={studioButton}
-								type="button"
-								className="nocturnePrimaryCta dt-sweep-btn"
-								aria-busy={studioLoading || undefined}
-								onPointerEnter={onWarmStudio}
-								onFocus={onWarmStudio}
-								onClick={onStart}
-							>
-								<span className="relative">
-									<span className={studioLoading ? "invisible" : undefined}>Enter the studio</span>
-									{studioLoading && <span className="absolute inset-0 whitespace-nowrap">Loading studio…</span>}
-								</span>
-							</button>
-							<button
-								ref={readCvButton}
-								type="button"
-								className="nocturneSecondaryCta dt-sweep-btn"
-								onClick={onOpenCv}
-							>
-								<span>Read CV</span>
-							</button>
-						</div>
+						<button
+							ref={welcomeActionRef}
+							type="button"
+							className="nocturnePrimaryCta dt-sweep-btn"
+							aria-busy={studioLoading || undefined}
+							onPointerEnter={onWarmStudio}
+							onFocus={onWarmStudio}
+							onClick={onStart}
+						>
+							<span className="relative">
+								<span className={studioLoading ? "invisible" : undefined}>Enter the studio</span>
+								{studioLoading && <span className="absolute inset-0 whitespace-nowrap">Loading studio…</span>}
+							</span>
+						</button>
 					)}
 				</div>
 
@@ -220,7 +189,6 @@ export function JourneyHud({
 	isObscured,
 	onToggleAudio,
 	onReturnWelcome,
-	onSelectChapter,
 }) {
 	const scrollCueClass = hasScrolled ? "nocturneScrollCue is-hidden" : "nocturneScrollCue";
 	const hudClass = isObscured ? "nocturneHud is-obscured" : "nocturneHud";
@@ -274,7 +242,6 @@ export function JourneyHud({
 				className="nocturneHudRail"
 				label="Current studio section"
 				currentChapter={activeStop}
-				onSelectChapter={onSelectChapter}
 			/>
 		</div>
 	);

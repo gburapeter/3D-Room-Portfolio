@@ -6,11 +6,11 @@ const ROOM_NORM_CX_OFFSET_AT_REF = 0.00659722;
 const ROOM_NORM_CY = 0.43500000;
 
 export const STUDIO_CHAPTERS = [
-	{ id: "studio", index: "01", label: "Studio", offset: 0 },
-	{ id: "vinyl", index: "02", label: "Vinyl", offset: 0.12 },
-	{ id: "desk", index: "03", label: "Desk", offset: 0.36 },
-	{ id: "chess", index: "04", label: "Chess", offset: 0.56 },
-	{ id: "cv", index: "05", label: "CV", isCv: true },
+	{ id: "studio", index: "01", label: "Studio" },
+	{ id: "vinyl", index: "02", label: "Vinyl" },
+	{ id: "desk", index: "03", label: "Desk" },
+	{ id: "chess", index: "04", label: "Chess" },
+	{ id: "cv", index: "05", label: "CV" },
 ];
 
 // Match the camera crop to the poster so the room stays in place during loading.
