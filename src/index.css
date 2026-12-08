@@ -5,15 +5,12 @@
 :root {
 	color-scheme: dark;
 	--nocturne-ground: #14161a;
-	--nocturne-surface: #181b21;
-	--nocturne-surface-elevated: #1e222a;
 	--nocturne-surface-hover: #262c38;
 	--nocturne-ink: #f3efe7;
 	--nocturne-ink-muted: #b8b3a8;
 	--nocturne-ink-subtle: #9a968e;
 	--nocturne-accent: #d49a5c;
 	--nocturne-accent-fill: #c98a4b;
-	--nocturne-border: rgba(243, 239, 231, 0.11);
 	--nocturne-border-strong: rgba(243, 239, 231, 0.24);
 	--folio-paper: #f3efe7;
 	--folio-ink: #14161a;
@@ -31,7 +28,6 @@
 	--text-lg: 1.125rem;
 	--ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 *,

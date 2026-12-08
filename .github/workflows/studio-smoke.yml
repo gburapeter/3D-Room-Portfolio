@@ -17,5 +17,6 @@ jobs:
         with:
           bun-version: 1.4.5
       - run: bun ci
+      - run: bun run lint
       - run: bunx playwright install --with-deps chromium
       - run: bun run test:e2e

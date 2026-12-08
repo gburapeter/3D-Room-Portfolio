@@ -77,11 +77,6 @@
 	margin: 0 0 0.85rem;
 }
 
-.cvFolioTitle:focus,
-.cvFolioTitle:focus-visible {
-	outline: none;
-}
-
 .cvFolioBio {
 	font-size: var(--text-base);
 	line-height: 1.65;
@@ -157,15 +152,6 @@
 	.cvSocialIconLink:hover {
 		color: var(--folio-ink);
 	}
-}
-
-.cvColophonLine {
-	margin: 0;
-	font-family: var(--font-sans);
-	font-size: var(--text-xs);
-	line-height: 1.6;
-	color: var(--folio-ink-muted);
-	max-width: 46ch;
 }
 
 .cvFolioMain {

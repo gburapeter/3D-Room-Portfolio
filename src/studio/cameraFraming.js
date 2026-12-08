@@ -1,5 +1,5 @@
 // Room bounds measured at frame zero with the 1440 × 900 reference camera.
-export const POSTER_ASPECT = 1440 / 900;
+const POSTER_ASPECT = 1440 / 900;
 const ROOM_NORM_WIDTH_AT_REF = 0.37569444;
 const ROOM_NORM_HEIGHT = 0.46777778;
 const ROOM_NORM_CX_OFFSET_AT_REF = 0.00659722;
@@ -60,8 +60,6 @@ export function computeWelcomeFrame({
 		height: safeH,
 		scale,
 		hideRoom,
-		fullWidth: safeW * scale,
-		fullHeight: safeH * scale,
 		offsetX,
 		offsetY,
 		posterStyle: {

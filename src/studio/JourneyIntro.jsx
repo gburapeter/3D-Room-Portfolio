@@ -33,7 +33,7 @@ const SOCIAL_LINKS = [
 	},
 ];
 
-function SocialLink({ name, href, ariaLabel, external, Icon }) {
+function SocialLink({ href, ariaLabel, external, Icon }) {
 	return (
 		<a
 			href={href}
@@ -43,7 +43,6 @@ function SocialLink({ name, href, ariaLabel, external, Icon }) {
 			className="nocturneSocialLink"
 		>
 			<Icon size={20} />
-			<span className="sr-only">{name}</span>
 		</a>
 	);
 }
@@ -149,7 +148,7 @@ export function JourneyWelcome({
 								ref={fallbackCtaRef}
 								type="button"
 								className="nocturnePrimaryCta dt-sweep-btn"
-								onClick={(e) => onOpenCv(e.currentTarget)}
+								onClick={onOpenCv}
 							>
 								<span>Read CV &amp; projects</span>
 							</button>
@@ -172,11 +171,11 @@ export function JourneyWelcome({
 					)}
 				</div>
 
-				<div className="nocturneSocials" aria-label="Social links">
+				<nav className="nocturneSocials" aria-label="Social links">
 					{SOCIAL_LINKS.map((item) => (
 						<SocialLink key={item.name} {...item} />
 					))}
-				</div>
+				</nav>
 			</footer>
 		</div>
 	);
@@ -195,7 +194,7 @@ export function JourneyHud({
 	const hudClass = isObscured ? "nocturneHud is-obscured" : "nocturneHud";
 
 	return (
-		<div inert={isObscured ? "" : undefined} className={hudClass} aria-label="Studio navigation controls">
+		<div inert={isObscured ? "" : undefined} className={hudClass} role="group" aria-label="Studio controls">
 			<h1 className="sr-only">Peter Ghiurutan-Bura — Interactive 3D Studio</h1>
 			<div className="nocturneHudTop">
 				<button

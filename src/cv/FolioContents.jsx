@@ -5,7 +5,6 @@ import {
 	GitHubSquareIcon,
 	LinkedInSquareIcon,
 } from "../components/Icons";
-import "./CvFolio.css";
 
 const EXPERIENCE = [
 	{
@@ -97,7 +96,7 @@ const PROJECTS = [
 			{
 				label: "Read paper (PDF)",
 				href: "/straight-outta-los-santos.pdf",
-				ariaLabel: "Read Straight Outta Los Santos (PDF, opens in a new tab)",
+				ariaLabel: "Read paper (PDF), Straight Outta Los Santos (opens in a new tab)",
 			},
 		],
 	},
@@ -155,42 +154,34 @@ function CvSection({ headingId, title, children }) {
 export default function FolioContents() {
 	return (
 		<div className="cvFolioGrid">
-			<aside className="cvFolioSidebar">
-				<div className="cvFolioSidebarInner">
-					<div>
-						<h2
-							id="cv-folio-heading"
-							tabIndex={-1}
-							className="cvFolioTitle"
-						>
-							Full-stack developer
-						</h2>
-						<p className="cvFolioBio">
-							I’ve spent six years building web apps, APIs and 3D configurators.
-						</p>
+			<header>
+				<h2 id="cv-folio-heading" className="cvFolioTitle">
+					Full-stack developer
+				</h2>
+				<p className="cvFolioBio">
+					I’ve spent six years building web apps, APIs and 3D configurators.
+				</p>
 
-						<div className="cvFolioActions">
-							<a
-								href="/Peter-Ghiurutan-Bura-CV.pdf"
-								download="Peter-Ghiurutan-Bura-CV.pdf"
-								className="cvPdfButton dt-sweep-btn"
-							>
-								<span>Download CV (PDF)</span>
-								<DownloadGlyphIcon size={15} />
-							</a>
-							<a
-								href="/Peter-Ghiurutan-Bura-CV.pdf"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="cvSecondaryLink"
-							>
-								<span>Preview PDF</span>
-								<ArrowUpRightIcon size={10} />
-							</a>
-						</div>
-					</div>
+				<div className="cvFolioActions">
+					<a
+						href="/Peter-Ghiurutan-Bura-CV.pdf"
+						download="Peter-Ghiurutan-Bura-CV.pdf"
+						className="cvPdfButton dt-sweep-btn"
+					>
+						<span>Download CV (PDF)</span>
+						<DownloadGlyphIcon size={15} />
+					</a>
+					<a
+						href="/Peter-Ghiurutan-Bura-CV.pdf"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="cvSecondaryLink"
+					>
+						<span>Preview PDF</span>
+						<ArrowUpRightIcon size={10} />
+					</a>
 				</div>
-			</aside>
+			</header>
 
 			<div className="cvFolioMain">
 				<CvSection headingId="cv-exp-heading" title="Experience">

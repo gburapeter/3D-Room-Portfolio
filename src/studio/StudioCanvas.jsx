@@ -5,7 +5,7 @@ import { getProject } from "@theatre/core";
 import StudioScene from "./StudioScene";
 import studioTimeline from "./studio-timeline.json";
 
-const demoSheet = getProject("Demo Project", { state: studioTimeline }).sheet("Demo Sheet");
+const studioSheet = getProject("Demo Project", { state: studioTimeline }).sheet("Demo Sheet");
 
 export default function StudioCanvas({
 	introPhase,
@@ -21,10 +21,14 @@ export default function StudioCanvas({
 	onStopChange,
 	onNativeJourneyPosition,
 }) {
+	const renderOnDemand = reading
+		|| (introPhase === "ready" && roomReady)
+		|| (introPhase === "exploring" && reducedMotion);
+
 	return (
 		<Canvas
 			dpr={[1, 2]}
-			frameloop={(introPhase === "ready" && roomReady) || reading || (introPhase === "exploring" && reducedMotion) ? "demand" : "always"}
+			frameloop={renderOnDemand ? "demand" : "always"}
 			gl={{
 				antialias: true,
 				alpha: true,
@@ -42,7 +46,7 @@ export default function StudioCanvas({
 			}}
 			aria-hidden="true"
 		>
-			<SheetProvider sheet={demoSheet}>
+			<SheetProvider sheet={studioSheet}>
 				<PerspectiveCamera
 					theatreKey="Camera"
 					makeDefault

@@ -310,9 +310,8 @@ button.nocturneAudioBtn {
 	height: 3px;
 	border-radius: 999px;
 	background-color: var(--nocturne-ink-subtle);
-	transition:
-		background-color 200ms var(--ease-out),
-		height 200ms var(--ease-out);
+	transform-origin: bottom;
+	transition: background-color 200ms var(--ease-out);
 }
 
 .nocturneEq.is-playing .nocturneEqBar {
@@ -333,12 +332,7 @@ button.nocturneAudioBtn {
 }
 
 @keyframes eqBreath {
-	0%, 100% {
-		height: 3px;
-	}
-	50% {
-		height: 11px;
-	}
+	50% { transform: scaleY(calc(11 / 3)); }
 }
 
 .nocturneSwapSlot {

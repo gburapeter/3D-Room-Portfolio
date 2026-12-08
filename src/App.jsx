@@ -85,6 +85,7 @@ export default function App() {
 		stop();
 		setEnterRequested(false);
 		setWebglFailed(true);
+		setCanvasEl(null);
 		if (previewBookmark) setFallbackReading(true);
 		setPreviewBookmark(false);
 		setIntroPhase("ready");

@@ -14,11 +14,11 @@ const DRACO_PATH = "/draco/";
 const RECORD_CLOSE_UP_END = 14.867;
 const RECORD_RADIANS_PER_SECOND = THREE.MathUtils.degToRad(360 * (33 + 1 / 3) / 60);
 
-function StaticGlbMesh({ node, material, name }) {
+function StaticGlbMesh({ node, material }) {
 	if (!node || !node.geometry) return null;
 	return (
 		<mesh
-			name={name || node.name}
+			name={node.name}
 			geometry={node.geometry}
 			material={material}
 			position={node.position}
@@ -65,7 +65,7 @@ export function StudioRoom({
 	});
 
 	return (
-		<group {...props} dispose={null}>
+		<group {...props}>
 			<e.group name="Scene" theatreKey="Scene">
 				<StaticGlbMesh node={nodes.Room_Arch_Baked} material={materials.atlasArch} />
 				<mesh name="Room_Props_Baked" geometry={groupedProps}
@@ -167,14 +167,7 @@ export function StudioRoom({
 					</e.group>
 				</group>
 
-				<mesh
-					name="MonitorScreen"
-					geometry={nodes.MonitorScreen.geometry}
-					material={materials.computerScreen}
-					position={nodes.MonitorScreen.position}
-					rotation={nodes.MonitorScreen.rotation}
-					scale={nodes.MonitorScreen.scale}
-				/>
+				<StaticGlbMesh node={nodes.MonitorScreen} material={materials.computerScreen} />
 				<StaticGlbMesh
 					node={nodes.macBook_BottomPart}
 					material={materials.macAluminum}

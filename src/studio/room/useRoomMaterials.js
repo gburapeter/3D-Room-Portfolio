@@ -49,24 +49,9 @@ function createChessboardTexture() {
 export function useRoomMaterials() {
 	const loaded = useLoader(THREE.TextureLoader, TEXTURE_URLS);
 	const textures = useMemo(() => loaded.map(texture => texture.clone()), [loaded]);
-	const [
-		atlasArchTex,
-		atlasPropsTex,
-		sofaLinenTex,
-		macbookScreenTex,
-		macbookKeyboardTex,
-		computerScreenTex,
-		computerKeyboardTex,
-		recordTex,
-		recordRoughnessTex,
-		controllerTex,
-		controllerRoughnessTex,
-		whitePieceTex,
-		blackPieceTex,
-	] = textures;
 
 	const materials = useMemo(() => {
-		[
+		const [
 			atlasArchTex,
 			atlasPropsTex,
 			sofaLinenTex,
@@ -75,21 +60,20 @@ export function useRoomMaterials() {
 			computerScreenTex,
 			computerKeyboardTex,
 			recordTex,
+			recordRoughnessTex,
 			controllerTex,
+			controllerRoughnessTex,
 			whitePieceTex,
 			blackPieceTex,
-		].forEach((tex) => {
-			tex.flipY = false;
-			tex.colorSpace = THREE.SRGBColorSpace;
-			tex.anisotropy = 8;
-			tex.needsUpdate = true;
-		});
-
-		[recordRoughnessTex, controllerRoughnessTex].forEach((tex) => {
-			tex.flipY = false;
-			tex.anisotropy = 8;
-			tex.needsUpdate = true;
-		});
+		] = textures;
+		for (const texture of textures) {
+			texture.flipY = false;
+			texture.anisotropy = 8;
+			if (texture !== recordRoughnessTex && texture !== controllerRoughnessTex) {
+				texture.colorSpace = THREE.SRGBColorSpace;
+			}
+			texture.needsUpdate = true;
+		}
 
 		sofaLinenTex.wrapS = sofaLinenTex.wrapT = THREE.RepeatWrapping;
 		const chessboardTex = createChessboardTexture();
@@ -214,21 +198,7 @@ export function useRoomMaterials() {
 				metalness: 0.1,
 			}),
 		};
-	}, [
-		atlasArchTex,
-		atlasPropsTex,
-		sofaLinenTex,
-		macbookScreenTex,
-		macbookKeyboardTex,
-		computerScreenTex,
-		computerKeyboardTex,
-		recordTex,
-		recordRoughnessTex,
-		controllerTex,
-		controllerRoughnessTex,
-		whitePieceTex,
-		blackPieceTex,
-	]);
+	}, [textures]);
 
 	useEffect(() => {
 		return () => {
