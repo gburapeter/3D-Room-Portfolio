@@ -69,20 +69,6 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 			spacer.current.style.height = Math.ceil(maxScroll) + "px";
 			readScroll();
 		}
-		journey.seekToChapter = (chapter) => {
-			cancelAnimationFrame(closeFrame.current);
-			if (returnDepth.current) {
-				returnDepth.current = 0;
-				contents.current.style.removeProperty("transform");
-			}
-			const { height } = metrics.current;
-			if (!height) return;
-			const targetTop = chapter.isCv
-				? scrollForPaperTop(0, height)
-				: chapter.offset * INPUT_PAGES * height;
-			seek(targetTop);
-			if (chapter.isCv) paper.current.focus({ preventScroll: true });
-		};
 		journey.renderPaper = offset => {
 			const { height, paperHeight, minTop } = metrics.current;
 			const extra = Math.max(0, el.scrollTop - INPUT_PAGES * height);
@@ -114,7 +100,6 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 			resize.disconnect();
 			cancelAnimationFrame(closeFrame.current);
 			journey.renderPaper = null;
-			journey.seekToChapter = null;
 		};
 	}, [fallback, journeyRef, onPaperProgress, previewBookmark, readScroll, seek]);
 
@@ -155,7 +140,7 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 	}
 
 	function onPaperFocus(event) {
-		if (fallback || event.target === paper.current) return;
+		if (fallback) return;
 		interruptClose();
 		// Undo the close offset before measuring the focused link.
 		if (returnDepth.current) {
@@ -175,7 +160,7 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 		{fallback ? "Back" : "Back to studio"}
 	</button>;
 
-	const article = <article ref={paper} id="folio" tabIndex={-1} className={fallback ? "cvFolioSheet is-fallback" : "cvFolioSheet"}
+	const article = <article ref={paper} id="folio" className={fallback ? "cvFolioSheet is-fallback" : "cvFolioSheet"}
 		aria-labelledby="cv-folio-heading" onFocusCapture={onPaperFocus}>
 		<div ref={contents}>
 			<FolioContents />
