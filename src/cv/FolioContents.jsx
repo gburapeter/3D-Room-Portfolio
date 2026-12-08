@@ -217,29 +217,6 @@ export default function FolioContents() {
 					</ul>
 				</CvSection>
 
-				<CvSection headingId="cv-stack-heading" title="Tools and interests">
-					<dl className="cvStackGrid">
-						<div>
-							<dt className="cvStackLabel">Frontend &amp; 3D</dt>
-							<dd className="cvStackValue">
-								React, React Query, Remix, Next.js, Three.js, React Three
-								Fiber, Tailwind CSS, Framer Motion, TanStack,
-								Vue.js
-							</dd>
-						</div>
-						<div>
-							<dt className="cvStackLabel">Backend</dt>
-							<dd className="cvStackValue">
-								PHP 8, Laravel, Symfony, Python, Django, Go, Java
-							</dd>
-						</div>
-						<div>
-							<dt className="cvStackLabel">Outside work</dt>
-							<dd className="cvStackValue">Tennis, gaming and hiking</dd>
-						</div>
-					</dl>
-				</CvSection>
-
 				<CvSection headingId="cv-proj-heading" title="Selected projects">
 					<ul className="cvList">
 						{PROJECTS.map((project) => (
