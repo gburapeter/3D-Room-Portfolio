@@ -128,6 +128,15 @@ export function JourneyWelcome({
 						Full-stack engineer, 3D web &amp; AI systems
 					</p>
 				</div>
+				<a
+					href="/Peter-Ghiurutan-Bura-CV.pdf"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Read CV (PDF, opens in a new tab)"
+					className="nocturneHudButton dt-sweep-btn"
+				>
+					Read CV
+				</a>
 			</header>
 
 			<footer ref={footerRef} className="nocturneFooter">

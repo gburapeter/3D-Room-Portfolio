@@ -60,11 +60,10 @@
 }
 
 .nocturneHeader {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 0.75rem 1.5rem;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) max-content;
+	align-items: start;
+	gap: 0.75rem;
 }
 
 .nocturneIdentity {
@@ -269,7 +268,7 @@ button.nocturnePrimaryCta[aria-busy="true"] {
 
 .nocturneHud:not(.is-obscured) .nocturneHudButton { pointer-events: auto; }
 
-button.nocturneHudButton {
+.nocturneHudButton {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -394,7 +393,7 @@ button.nocturneAudioBtn {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-	button.nocturneHudButton,
+	.nocturneHudButton,
 	.nocturneHudRail {
 		background-color: rgba(20, 22, 26, 0.96);
 		backdrop-filter: none;
