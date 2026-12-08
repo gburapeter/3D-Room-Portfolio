@@ -95,7 +95,8 @@ export function JourneyWelcome({
 	onWarmStudio,
 	onOpenCv,
 	onMeasureChrome,
-	fallbackCtaRef,
+	studioButton,
+	readCvButton,
 }) {
 	const headerRef = useRef(null);
 	const footerRef = useRef(null);
@@ -165,7 +166,7 @@ export function JourneyWelcome({
 								below.
 							</p>
 							<button
-								ref={fallbackCtaRef}
+								ref={readCvButton}
 								type="button"
 								className="nocturnePrimaryCta dt-sweep-btn"
 								onClick={onOpenCv}
@@ -176,7 +177,7 @@ export function JourneyWelcome({
 					) : (
 						<div className="nocturneCtaGroup">
 							<button
-								ref={fallbackCtaRef}
+								ref={studioButton}
 								type="button"
 								className="nocturnePrimaryCta dt-sweep-btn"
 								aria-busy={studioLoading || undefined}
@@ -190,6 +191,7 @@ export function JourneyWelcome({
 								</span>
 							</button>
 							<button
+								ref={readCvButton}
 								type="button"
 								className="nocturneSecondaryCta dt-sweep-btn"
 								onClick={onOpenCv}
