@@ -47,7 +47,7 @@ function SocialLink({ href, ariaLabel, external, Icon }) {
 	);
 }
 
-function ChapterStatus({ label, className, currentChapter }) {
+function ChapterStatus({ label, className, currentChapter, onSelectChapter }) {
 	const showsProgress = currentChapter !== undefined;
 
 	return (
@@ -55,11 +55,31 @@ function ChapterStatus({ label, className, currentChapter }) {
 			{STUDIO_CHAPTERS.map((stop, index) => {
 				const isCurrent = currentChapter === index;
 				const itemClass = isCurrent ? "nocturneChapterItem is-active" : "nocturneChapterItem";
+				const inner = (
+					<>
+						{showsProgress && <span className="nocturneChapterNum">{stop.index}</span>}
+						<span className="nocturneChapterLabel">{stop.label}</span>
+					</>
+				);
+
+				if (onSelectChapter) {
+					return (
+						<li key={stop.id} className={itemClass}>
+							<button
+								type="button"
+								className="nocturneChapterBtn"
+								aria-current={isCurrent ? "step" : undefined}
+								onClick={() => onSelectChapter(stop)}
+							>
+								{inner}
+							</button>
+						</li>
+					);
+				}
 
 				return (
 					<li key={stop.id} className={itemClass} aria-current={isCurrent ? "step" : undefined}>
-						{showsProgress && <span className="nocturneChapterNum">{stop.index}</span>}
-						<span className="nocturneChapterLabel">{stop.label}</span>
+						{inner}
 					</li>
 				);
 			})}
@@ -154,20 +174,29 @@ export function JourneyWelcome({
 							</button>
 						</div>
 					) : (
-						<button
-							ref={fallbackCtaRef}
-							type="button"
-							className="nocturnePrimaryCta dt-sweep-btn"
-							aria-busy={studioLoading || undefined}
-							onPointerEnter={onWarmStudio}
-							onFocus={onWarmStudio}
-							onClick={onStart}
-						>
-							<span className="relative">
-								<span className={studioLoading ? "invisible" : undefined}>Enter the studio</span>
-								{studioLoading && <span className="absolute inset-0 whitespace-nowrap">Loading studio…</span>}
-							</span>
-						</button>
+						<div className="nocturneCtaGroup">
+							<button
+								ref={fallbackCtaRef}
+								type="button"
+								className="nocturnePrimaryCta dt-sweep-btn"
+								aria-busy={studioLoading || undefined}
+								onPointerEnter={onWarmStudio}
+								onFocus={onWarmStudio}
+								onClick={onStart}
+							>
+								<span className="relative">
+									<span className={studioLoading ? "invisible" : undefined}>Enter the studio</span>
+									{studioLoading && <span className="absolute inset-0 whitespace-nowrap">Loading studio…</span>}
+								</span>
+							</button>
+							<button
+								type="button"
+								className="nocturneSecondaryCta dt-sweep-btn"
+								onClick={onOpenCv}
+							>
+								<span>Read CV</span>
+							</button>
+						</div>
 					)}
 				</div>
 
@@ -189,6 +218,7 @@ export function JourneyHud({
 	isObscured,
 	onToggleAudio,
 	onReturnWelcome,
+	onSelectChapter,
 }) {
 	const scrollCueClass = hasScrolled ? "nocturneScrollCue is-hidden" : "nocturneScrollCue";
 	const hudClass = isObscured ? "nocturneHud is-obscured" : "nocturneHud";
@@ -242,6 +272,7 @@ export function JourneyHud({
 				className="nocturneHudRail"
 				label="Current studio section"
 				currentChapter={activeStop}
+				onSelectChapter={onSelectChapter}
 			/>
 		</div>
 	);
