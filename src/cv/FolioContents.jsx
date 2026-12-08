@@ -12,7 +12,7 @@ const EXPERIENCE = [
 		company: "GewoonGers, The Netherlands",
 		role: "Full-Stack Developer",
 		summary:
-			"I lead frontend development for the 3D door configurator and webshop. I designed and piloted an AI workflow with separate agents for planning, coding, and review, using shared skills and automated checks. I also build the systems behind checkout, payments, and order management. If no appointment is available, customers can place their order and book a time later.",
+			"I lead frontend development for the 3D door configurator and webshop. I piloted multi-agent workflows for planning, design, implementation, and code review. Each role used a shared knowledge base, reusable skills, and automated checks. I also build the systems behind checkout, payments, and order management. If no appointment is available, customers can place their order and book a time later.",
 	},
 	{
 		dates: "2022–2023",
