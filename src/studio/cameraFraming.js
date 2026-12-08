@@ -1,6 +1,5 @@
-// Measured normalized bounding box of the 3D room at evaluated Theatre.js Time 0
-// Camera position [4.89, 7.80, 9.55], rotation [-0.70, 0.46, 0.36], vertical FOV 75deg, 1440x900 (aspect 1.6)
-export const POSTER_ASPECT = 1440 / 900;
+// Room bounds measured at frame zero with the 1440 × 900 reference camera.
+const POSTER_ASPECT = 1440 / 900;
 const ROOM_NORM_WIDTH_AT_REF = 0.37569444;
 const ROOM_NORM_HEIGHT = 0.46777778;
 const ROOM_NORM_CX_OFFSET_AT_REF = 0.00659722;
@@ -13,11 +12,7 @@ export const STUDIO_CHAPTERS = [
 	{ id: "chess", index: "04", label: "Chess" },
 ];
 
-/**
- * Computes exact Three.js PerspectiveCamera.setViewOffset() parameters AND matching
- * HTML poster CSS geometry so the 3D diorama fits strictly inside the actual measured
- * corridor between header and footer without overlapping title copy or primary CTA.
- */
+// Match the camera crop to the poster so the room stays in place during loading.
 export function computeWelcomeFrame({
 	width,
 	height,
@@ -65,8 +60,6 @@ export function computeWelcomeFrame({
 		height: safeH,
 		scale,
 		hideRoom,
-		fullWidth: safeW * scale,
-		fullHeight: safeH * scale,
 		offsetX,
 		offsetY,
 		posterStyle: {

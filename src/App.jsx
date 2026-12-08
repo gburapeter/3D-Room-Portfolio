@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { JourneyHud, JourneyWelcome } from "./components/TextContent/JourneyIntro";
-import CvFolio from "./components/TextContent/CvFolio";
+import { JourneyHud, JourneyWelcome } from "./studio/JourneyIntro";
+import CvFolio from "./cv/CvFolio";
 import NuTone from "./assets/nu-logic.mp3";
 import roomUrl from "./assets/room/RoomVersion1.glb?url";
-import { useStudioPlayback } from "./utils/useStudioPlayback";
-import { computeWelcomeFrame } from "./utils/cameraFraming";
-import StudioStage from "./components/StudioStage";
+import { useStudioPlayback } from "./studio/useStudioPlayback";
+import { computeWelcomeFrame } from "./studio/cameraFraming";
+import StudioStage from "./studio/StudioStage";
 
 const STUDIO_LOAD_TIMEOUT_MS = 20_000;
 const COLD_STUDIO_LOAD_TIMEOUT_MS = 40_000;
@@ -81,11 +81,11 @@ export default function App() {
 		return () => cancelAnimationFrame(frame);
 	}, [enterRequested, mountRoom]);
 
-	// The HTML CV remains usable if a first frame cannot be rendered.
 	const handleWebglFailure = useCallback(() => {
 		stop();
 		setEnterRequested(false);
 		setWebglFailed(true);
+		setCanvasEl(null);
 		if (previewBookmark) setFallbackReading(true);
 		setPreviewBookmark(false);
 		setIntroPhase("ready");

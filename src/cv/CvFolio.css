@@ -77,11 +77,6 @@
 	margin: 0 0 0.85rem;
 }
 
-.cvFolioTitle:focus,
-.cvFolioTitle:focus-visible {
-	outline: none;
-}
-
 .cvFolioBio {
 	font-size: var(--text-base);
 	line-height: 1.65;
@@ -159,15 +154,6 @@
 	}
 }
 
-.cvColophonLine {
-	margin: 0;
-	font-family: var(--font-sans);
-	font-size: var(--text-xs);
-	line-height: 1.6;
-	color: var(--folio-ink-muted);
-	max-width: 46ch;
-}
-
 .cvFolioMain {
 	display: flex;
 	flex-direction: column;
@@ -241,30 +227,6 @@
 	color: var(--folio-ink-body);
 	max-width: 58ch;
 	margin: 0;
-}
-
-.cvStackGrid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 1.15rem;
-	margin: 0;
-}
-
-.cvStackLabel {
-	font-family: var(--font-sans);
-	font-size: var(--text-sm);
-	font-weight: 500;
-	letter-spacing: 0;
-	color: var(--folio-ink-muted);
-	margin-bottom: 0.2rem;
-}
-
-.cvStackValue {
-	margin: 0;
-	font-size: var(--text-base);
-	line-height: 1.6;
-	color: var(--folio-ink);
-	max-width: 58ch;
 }
 
 .cvProjectLinks {

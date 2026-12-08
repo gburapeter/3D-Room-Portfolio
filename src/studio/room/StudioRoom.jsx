@@ -5,7 +5,7 @@ import { createLacquerEdge, groupPaintedSlab } from "./coffeeTableFinish";
 import { useGLTF } from "@react-three/drei";
 import { editable as e, useCurrentSheet } from "@theatre/r3f";
 import roomUrl from "../../assets/room/RoomVersion1.glb?url";
-import { VINYL_SPIN_START } from "../../utils/journeyTiming";
+import { VINYL_SPIN_START } from "../journeyTiming";
 import { useRoomMaterials } from "./useRoomMaterials";
 import { TvScreen } from "./TvScreen";
 
@@ -14,11 +14,11 @@ const DRACO_PATH = "/draco/";
 const RECORD_CLOSE_UP_END = 14.867;
 const RECORD_RADIANS_PER_SECOND = THREE.MathUtils.degToRad(360 * (33 + 1 / 3) / 60);
 
-function StaticGlbMesh({ node, material, name }) {
+function StaticGlbMesh({ node, material }) {
 	if (!node || !node.geometry) return null;
 	return (
 		<mesh
-			name={name || node.name}
+			name={node.name}
 			geometry={node.geometry}
 			material={material}
 			position={node.position}
@@ -28,7 +28,7 @@ function StaticGlbMesh({ node, material, name }) {
 	);
 }
 
-export function RoomVersion1({
+export function StudioRoom({
 	onReady,
 	reducedMotion,
 	tvActive = false,
@@ -65,7 +65,7 @@ export function RoomVersion1({
 	});
 
 	return (
-		<group {...props} dispose={null}>
+		<group {...props}>
 			<e.group name="Scene" theatreKey="Scene">
 				<StaticGlbMesh node={nodes.Room_Arch_Baked} material={materials.atlasArch} />
 				<mesh name="Room_Props_Baked" geometry={groupedProps}
@@ -77,7 +77,6 @@ export function RoomVersion1({
 				<StaticGlbMesh node={nodes.Room_Exterior_Shell} material={materials.shellExterior} />
 				<TvScreen active={tvActive} paused={tvPaused} reducedMotion={reducedMotion} />
 
-				{/* 3) Xbox Controllers on Coffee Table */}
 				<group
 					name="XBOX2KAR"
 					position={nodes.XBOX2KAR.position}
@@ -93,7 +92,6 @@ export function RoomVersion1({
 					<StaticGlbMesh node={nodes.Cube001} material={materials.controller} />
 				</group>
 
-				{/* 4) Animated Vinyl Turntable Hierarchy (Theatre.js: VinylPlate, VinylCylinder, VinylGraffiti) */}
 				<group
 					name="Vinyl_Player_41*33*12"
 					position={nodes["Vinyl_Player_41*33*12"].position}
@@ -169,15 +167,7 @@ export function RoomVersion1({
 					</e.group>
 				</group>
 
-				{/* 5) Desk Interactive Displays & Peripherals (Curved MSI Screen, MacBook, Apple Keyboard, Mouse) */}
-				<mesh
-					name="MonitorScreen"
-					geometry={nodes.MonitorScreen.geometry}
-					material={materials.computerScreen}
-					position={nodes.MonitorScreen.position}
-					rotation={nodes.MonitorScreen.rotation}
-					scale={nodes.MonitorScreen.scale}
-				/>
+				<StaticGlbMesh node={nodes.MonitorScreen} material={materials.computerScreen} />
 				<StaticGlbMesh
 					node={nodes.macBook_BottomPart}
 					material={materials.macAluminum}
@@ -203,7 +193,6 @@ export function RoomVersion1({
 				<StaticGlbMesh node={nodes.Top} material={materials.mouseShell} />
 				<StaticGlbMesh node={nodes.Wheel} material={materials.mouseWheel} />
 
-				{/* 6) Ruy Lopez Animated Chess Set (30 pieces + crisp 8x8 wooden board overlay) */}
 				<mesh
 					name="ChessboardTop"
 					position={[0.949, 1.261, 1.054]}

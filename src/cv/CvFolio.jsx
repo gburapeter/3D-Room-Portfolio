@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
 import FolioContents from "./FolioContents";
-import { INPUT_PAGES, PAPER_START, PAPER_TRAVEL, scrollForPaperTop } from "../../utils/journeyTiming";
+import { INPUT_PAGES, PAPER_START, PAPER_TRAVEL, scrollForPaperTop } from "../studio/journeyTiming";
 import "./CvFolio.css";
 
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -121,8 +121,7 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 	function onPaperFocus(event) {
 		if (fallback) return;
 		interruptClose();
-		// Pointer dismissal holds the reading offset on the inner content. Restore
-		// its natural position before calculating where keyboard focus should land.
+		// Undo the close offset before measuring the focused link.
 		if (returnDepth.current) {
 			returnDepth.current = 0;
 			contents.current.style.removeProperty("transform");

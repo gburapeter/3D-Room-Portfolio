@@ -49,7 +49,6 @@ export function EmailSquareIcon({ size = 22 }) {
 	);
 }
 
-// Developer Times external-link diagonal arrow
 export function ArrowUpRightIcon({ size = 11, className = "" }) {
 	return (
 		<svg
@@ -70,7 +69,6 @@ export function ArrowUpRightIcon({ size = 11, className = "" }) {
 	);
 }
 
-// Crisp download glyph for direct PDF downloads (distinct from external arrow)
 export function DownloadGlyphIcon({ size = 14, className = "" }) {
 	return (
 		<svg
