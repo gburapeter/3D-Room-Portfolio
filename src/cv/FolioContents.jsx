@@ -1,7 +1,6 @@
 import {
 	ArrowUpRightIcon,
 	DownloadGlyphIcon,
-	EmailSquareIcon,
 	GitHubSquareIcon,
 	LinkedInSquareIcon,
 } from "../components/Icons";
@@ -17,7 +16,7 @@ const EXPERIENCE = [
 	{
 		dates: "2022–2023",
 		company: "Meras ApS, Denmark",
-		role: "Freelance full-stack developer",
+		role: "Freelance Full-Stack Developer",
 		summary:
 			"I built a Laravel sales workflow and reporting dashboards for a Danish media group. Managers, salespeople, and users each saw the figures relevant to their role.",
 	},
@@ -132,6 +131,8 @@ const PROJECTS = [
 	},
 	{
 		title: "3D studio portfolio",
+		summary:
+			"Interactive 3D room portfolio built with React Three Fiber, Three.js, Theatre.js and custom baked textures.",
 		links: [
 			{
 				label: "GitHub",
@@ -275,13 +276,6 @@ export default function FolioContents() {
 								className="cvSocialIconLink"
 							>
 								<LinkedInSquareIcon size={20} />
-							</a>
-							<a
-								href="mailto:gburapeti@gmail.com"
-								aria-label="Email gburapeti@gmail.com"
-								className="cvSocialIconLink"
-							>
-								<EmailSquareIcon size={20} />
 							</a>
 						</nav>
 					</div>

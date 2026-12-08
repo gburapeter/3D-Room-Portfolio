@@ -13,7 +13,8 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 	const contents = useRef(null);
 	const closeFrame = useRef(0);
 	const returnDepth = useRef(0);
-	const metrics = useRef({ height: 0, paperHeight: 0, top: Infinity });
+	const keyboardModality = useRef(false);
+	const metrics = useRef({ height: 0, paperHeight: 0, minTop: 0, top: Infinity });
 
 	const readScroll = useCallback(() => {
 		if (fallback) return;
@@ -38,22 +39,61 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 
 	useLayoutEffect(() => {
 		const el = region.current;
+		const onKeyModality = (event) => {
+			if (event.key === "Tab") keyboardModality.current = true;
+		};
+		const onPointerModality = () => {
+			keyboardModality.current = false;
+			el.removeAttribute("data-focus-ring");
+		};
+		window.addEventListener("keydown", onKeyModality, true);
+		window.addEventListener("pointerdown", onPointerModality, true);
+		el.removeAttribute("data-focus-ring");
 		el.focus({ preventScroll: true });
-		if (fallback) return;
+		if (fallback) {
+			return () => {
+				window.removeEventListener("keydown", onKeyModality, true);
+				window.removeEventListener("pointerdown", onPointerModality, true);
+			};
+		}
 		const journey = journeyRef.current;
 		function measure() {
 			const height = el.clientHeight;
 			const paperHeight = paper.current.offsetHeight;
-			metrics.current = { height, paperHeight, top: Infinity };
-			// Very tall CV content remains reachable past the last authored frame.
+			const minTop = Math.min(0, height - paperHeight);
+			metrics.current = { height, paperHeight, minTop, top: Infinity };
+			// Stop scroll once the bottom of the CV aligns with the viewport bottom,
+			// extending past INPUT_PAGES only when very tall content needs extra travel.
 			const extra = Math.max(0, paperHeight - (PAPER_TRAVEL + 1 - PAPER_START) * height);
-			spacer.current.style.height = (INPUT_PAGES * height + extra) + "px";
+			const maxScroll = extra > 0 ? INPUT_PAGES * height + extra : scrollForPaperTop(minTop, height);
+			spacer.current.style.height = Math.ceil(maxScroll) + "px";
 			readScroll();
 		}
+		journey.seekToChapter = (chapter) => {
+			cancelAnimationFrame(closeFrame.current);
+			if (returnDepth.current) {
+				returnDepth.current = 0;
+				contents.current.style.removeProperty("transform");
+			}
+			const { height } = metrics.current;
+			if (!height) return;
+			const targetTop = chapter.isCv
+				? scrollForPaperTop(0, height)
+				: chapter.offset * INPUT_PAGES * height;
+			if (!hasScrolled.current && targetTop > 0) {
+				hasScrolled.current = true;
+				onHasScrolled();
+			}
+			el.scrollTop = targetTop;
+			readScroll();
+			keyboardModality.current = false;
+			el.removeAttribute("data-focus-ring");
+			el.focus({ preventScroll: true });
+		};
 		journey.renderPaper = offset => {
-			const { height, paperHeight } = metrics.current;
+			const { height, paperHeight, minTop } = metrics.current;
 			const extra = Math.max(0, el.scrollTop - INPUT_PAGES * height);
-			const top = (PAPER_START - PAPER_TRAVEL * offset) * height - extra;
+			const top = Math.max(minTop, (PAPER_START - PAPER_TRAVEL * offset) * height - extra);
 			if (metrics.current.top === top) return;
 			metrics.current.top = top;
 			paper.current.style.transform = `translate3d(0, ${top}px, 0)`;
@@ -70,17 +110,20 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 			}
 		};
 		measure();
-		if (previewBookmark) seek(scrollForPaperTop(el.clientHeight * 0.6, el.clientHeight));
+		if (previewBookmark) seek(scrollForPaperTop(0, el.clientHeight));
 		journey.renderPaper(previewBookmark ? journey.offset : 0);
 		const resize = new ResizeObserver(measure);
 		resize.observe(el);
 		resize.observe(paper.current);
 		return () => {
+			window.removeEventListener("keydown", onKeyModality, true);
+			window.removeEventListener("pointerdown", onPointerModality, true);
 			resize.disconnect();
 			cancelAnimationFrame(closeFrame.current);
 			journey.renderPaper = null;
+			journey.seekToChapter = null;
 		};
-	}, [fallback, journeyRef, onPaperProgress, previewBookmark, readScroll, seek]);
+	}, [fallback, journeyRef, onHasScrolled, onPaperProgress, previewBookmark, readScroll, seek]);
 
 	function interruptClose() {
 		cancelAnimationFrame(closeFrame.current);
@@ -147,8 +190,21 @@ export default function CvFolio({ entering, previewBookmark, journeyRef, fallbac
 		</div>
 	</article>;
 
+	function onRegionFocus(event) {
+		if (event.target === region.current && keyboardModality.current) {
+			region.current.setAttribute("data-focus-ring", "true");
+		}
+	}
+
+	function onRegionBlur(event) {
+		if (event.target === region.current) {
+			region.current.removeAttribute("data-focus-ring");
+		}
+	}
+
 	return <div ref={region} className="journeyScroll" tabIndex={0} role="region" aria-busy={entering || undefined}
 		aria-label={fallback ? "CV and projects" : "Interactive 3D studio journey"}
+		onFocus={onRegionFocus} onBlur={onRegionBlur}
 		onScroll={handleScroll} onKeyDown={onKeyDown} onWheel={interruptClose}
 		onPointerDown={interruptClose} onTouchStart={interruptClose}>
 		{fallback ? article : <>

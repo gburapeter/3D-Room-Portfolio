@@ -168,6 +168,37 @@
 	justify-content: center;
 }
 
+.nocturneCtaGroup {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+}
+
+button.nocturneSecondaryCta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 0.75rem 1.4rem;
+	border: 1px solid var(--nocturne-border-strong);
+	border-radius: 999px;
+	background-color: rgba(20, 22, 26, 0.72);
+	backdrop-filter: blur(18px) saturate(150%);
+	-webkit-backdrop-filter: blur(18px) saturate(150%);
+	box-shadow:
+		inset 0 1px 0 rgba(243, 239, 231, 0.14),
+		0 8px 24px rgba(0, 0, 0, 0.28);
+	color: var(--nocturne-ink);
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	cursor: pointer;
+	--dt-sweep-fill: var(--nocturne-surface-hover);
+}
+
 .nocturneFallback {
 	display: flex;
 	flex-direction: column;
@@ -267,7 +298,41 @@ button.nocturnePrimaryCta[aria-busy="true"] {
 	gap: 0.75rem;
 }
 
-.nocturneHud:not(.is-obscured) .nocturneHudButton { pointer-events: auto; }
+.nocturneHud:not(.is-obscured) .nocturneHudButton,
+.nocturneHud:not(.is-obscured) .nocturneHudRail { pointer-events: auto; }
+
+.nocturneHudRail .nocturneChapterItem {
+	padding: 0;
+}
+
+button.nocturneChapterBtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 36px;
+	padding: 0.35rem 0.55rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+	transition: color 180ms var(--ease-editorial), background-color 180ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	button.nocturneChapterBtn:hover {
+		color: var(--nocturne-ink);
+		background-color: rgba(243, 239, 231, 0.08);
+	}
+}
+
+@media (pointer: coarse) {
+	button.nocturneChapterBtn {
+		min-height: 44px;
+	}
+}
 
 button.nocturneHudButton {
 	display: inline-flex;
@@ -394,6 +459,7 @@ button.nocturneAudioBtn {
 }
 
 @media (prefers-reduced-transparency: reduce) {
+	button.nocturneSecondaryCta,
 	button.nocturneHudButton,
 	.nocturneHudRail {
 		background-color: rgba(20, 22, 26, 0.96);
@@ -478,7 +544,7 @@ button.nocturneAudioBtn {
 }
 
 @media (max-width: 600px) {
-	.nocturneHudRail .nocturneChapterItem {
+	.nocturneHudRail button.nocturneChapterBtn {
 		padding: 0.3rem 0.35rem;
 		font-size: var(--text-xs);
 	}
@@ -491,6 +557,7 @@ button.nocturneAudioBtn {
 	.nocturneScrollCue,
 	.nocturneChapterNum,
 	.nocturneChapterLabel,
+	button.nocturneChapterBtn,
 	.nocturneSwapItem {
 		transition: none;
 	}

@@ -216,6 +216,7 @@ export default function App() {
 					isObscured={paperPhase !== "studio" || returning}
 					onToggleAudio={handleToggleAudio}
 					onReturnWelcome={exitStudio}
+					onSelectChapter={(chapter) => journeyRef.current.seekToChapter?.(chapter)}
 				/>
 			) : !fallbackReading && (
 				<JourneyWelcome

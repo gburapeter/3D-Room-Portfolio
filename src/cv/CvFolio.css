@@ -10,7 +10,7 @@
 .journeyScroll[aria-busy="true"] { z-index: 11; }
 .journeyScroll[aria-busy="true"] .journeyPaperViewport { visibility: hidden; }
 .journeyScroll:focus { outline: none; }
-.journeyScroll:focus-visible { outline: 2px solid var(--nocturne-accent); outline-offset: -2px; }
+.journeyScroll[data-focus-ring="true"]:focus-visible { outline: 2px solid var(--nocturne-accent); outline-offset: -2px; }
 .journeyPaperViewport { position: sticky; top: 0; height: 100%; overflow: clip; }
 .journeyDistance { pointer-events: none; }
 .cvFolioSheet {
@@ -34,6 +34,11 @@
 @media (max-width: 42rem) {
 	.journeyPaperViewport > .cvFolioSheet { width: min(25rem, 86%); }
 	.journeyPaperViewport .cvFolioGrid { padding-block-start: min(54vw, 14rem); }
+	.cvItemHeader {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+	}
 }
 .cvFolioGrid, .cvFolioBottomBar {
 	max-width: 76rem;
