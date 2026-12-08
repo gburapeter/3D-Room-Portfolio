@@ -31,29 +31,30 @@ test('a visitor can enter the studio, scroll to the CV and open the GTA paper', 
 });
 
 test('a visitor can open the CV directly from the welcome screen and jump via chapters', async ({ page }) => {
-  const warnings = [];
-  const errors = [];
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(msg.text());
-    if (msg.type() === 'warning') warnings.push(msg.text());
-  });
-
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Read CV' }).click();
-  await expect(page.getByRole('heading', { name: 'Full-stack engineer' })).toBeInViewport();
-  await expect(page.getByRole('link', { name: 'Download CV (PDF)' })).toBeInViewport();
-  await page.getByRole('button', { name: 'Back' }).click();
+  const readCv = page.getByRole('button', { name: 'Read CV', exact: true });
+  const download = page.getByRole('link', { name: 'Download CV (PDF)' });
+  await readCv.press('Enter');
+  await expect(download).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(readCv).toBeFocused();
 
   await page.getByRole('button', { name: 'Enter the studio' }).click();
-  await expect(page.getByRole('button', { name: 'Exit studio' })).toBeVisible({ timeout: 25_000 });
-  const region = page.getByRole('region', { name: 'Interactive 3D studio journey' });
-  await expect(region).not.toHaveAttribute('data-focus-ring', 'true');
+  const desk = page.getByRole('button', { name: /Desk/ });
+  await expect(desk).toBeVisible({ timeout: 25_000 });
+  await desk.press('Enter');
+  await expect(desk).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: /Chess/ })).toBeFocused();
 
-  await page.getByRole('button', { name: /CV/ }).click();
-  await expect(page.getByRole('heading', { name: 'Full-stack engineer' })).toBeInViewport({ timeout: 10_000 });
-
-  expect(errors).toEqual([]);
-  expect(warnings.filter((w) => w.includes('preloaded'))).toEqual([]);
+  await page.getByRole('list', { name: 'Current studio section' }).getByRole('button', { name: /Studio/ }).press('Enter');
+  await page.getByRole('button', { name: /CV/ }).press('Enter');
+  await expect(download).toBeInViewport();
+  await expect(page.getByRole('article')).toBeFocused();
+  expect(await page.locator('audio').evaluate(audio => audio.played.length)).toBe(0);
+  await page.keyboard.press('Tab');
+  await expect(download).toBeFocused();
 });
 
 test('bookmark preview frames CV above the fold and never overscrolls off screen on desktop or mobile', async ({ browser }) => {

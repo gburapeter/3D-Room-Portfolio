@@ -64,7 +64,8 @@ export default function App() {
 	const modelPreloadStartedRef = useRef(false);
 	const roomReadyRef = useRef(false);
 	const journeyRef = useRef({ offset: 0, bookmark: 0, seek: false, renderPaper: null, invalidate: null });
-	const fallbackCtaRef = useRef(null);
+	const studioButton = useRef(null);
+	const readCvButton = useRef(null);
 
 	const handleWarmStudio = useCallback(() => {
 		if (modelPreloadStartedRef.current) return;
@@ -89,7 +90,7 @@ export default function App() {
 		if (previewBookmark) setFallbackReading(true);
 		setPreviewBookmark(false);
 		setIntroPhase("ready");
-		requestAnimationFrame(() => fallbackCtaRef.current?.focus({ preventScroll: true }));
+		requestAnimationFrame(() => readCvButton.current?.focus({ preventScroll: true }));
 	}, [stop, previewBookmark]);
 
 	useEffect(() => {
@@ -151,10 +152,10 @@ export default function App() {
 		setActiveStop(0);
 		setIntroPhase(nextPhase);
 		requestAnimationFrame(() => {
-			fallbackCtaRef.current?.focus({ preventScroll: true });
+			const opener = fallbackReading ? readCvButton : studioButton;
+			opener.current?.focus({ preventScroll: true });
 		});
-	}, [stop]);
-
+	}, [stop, fallbackReading]);
 
 	const returning = introPhase === "returning";
 	const revealing = introPhase === "revealing";
@@ -227,7 +228,8 @@ export default function App() {
 					onWarmStudio={handleWarmStudio}
 					onOpenCv={() => setFallbackReading(true)}
 					onMeasureChrome={handleMeasureChrome}
-					fallbackCtaRef={fallbackCtaRef}
+					studioButton={studioButton}
+					readCvButton={readCvButton}
 				/>
 			)}
 
